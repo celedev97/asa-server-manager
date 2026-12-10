@@ -16,7 +16,7 @@ public class TopPanel extends JPanel {
     private final JTextField profileNameField = new JTextField();
     public final JButton saveButton = new JButton("Save");
     public final JButton openInstallLocationButton = new JButton("Open Install Location");
-    public final JLabel installedVersionLabel = new JLabel("00.0");
+    public final JLabel installedVersionLabel = new JLabel("?");
 
     public final JButton startButton = new JButton("Start");
     private final JButton rconButton = new JButton("RCON");

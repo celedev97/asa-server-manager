@@ -5,6 +5,7 @@ import com.formdev.flatlaf.FlatClientProperties;
 import dev.cele.asa_sm.Const;
 import dev.cele.asa_sm.config.SpringApplicationContext;
 import dev.cele.asa_sm.dto.AsaServerConfigDto;
+import dev.cele.asa_sm.services.ServerVersionReader;
 import dev.cele.asa_sm.services.CommandRunnerService;
 import dev.cele.asa_sm.services.IniSerializerService;
 import dev.cele.asa_sm.services.SteamCMDService;
@@ -20,9 +21,7 @@ import org.springframework.core.env.Environment;
 import javax.swing.*;
 import javax.swing.text.JTextComponent;
 import java.awt.*;
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -261,39 +260,33 @@ public class ServerTab extends JPanel {
     }
 
     private void readVersionNumber() {
-        try {
-            //read version from log file (ShooterGame\Saved\Logs\ShooterGame.log)
-            var logFile = configDto.getServerPath()
-                    .resolve("ShooterGame")
-                    .resolve("Saved")
-                    .resolve("Logs")
-                    .resolve("ShooterGame.log")
-                    .toFile();
+        var text = ServerVersionReader.describe(configDto.getServerPath());
+        log.info("Detected server version: " + text);
+        topPanel.installedVersionLabel.setText(text);
+    }
 
-            //read file line by line, not all at once, because the file can be huge
-            var bufferedReader = new BufferedReader(new FileReader(logFile));
-            String line;
-
-            var ARK_LOG_VERSION_DIVIDER = "ARK Version: ";
-
-            while((line = bufferedReader.readLine()) != null){
-                if(line.contains(ARK_LOG_VERSION_DIVIDER)){
-                    var versionParts = line.split(ARK_LOG_VERSION_DIVIDER);
-                    var version = "?";
-                    if(versionParts.length == 2){
-                        version = versionParts[1];
-                    }
-
-                    log.info("Detected version: " + version);
-
-                    topPanel.installedVersionLabel.setText(version);
+    /**
+     * The game version is written in the log only once the new server process is up, so after a start
+     * the log is checked every few seconds until it has been rewritten and contains the version.
+     */
+    private void readVersionNumberAfterStart(long startedAt) {
+        var logFile = ServerVersionReader.serverLog(configDto.getServerPath()).toFile();
+        var thread = new Thread(() -> {
+            for (int attempt = 0; attempt < 60; attempt++) {
+                try {
+                    Thread.sleep(5000);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                if (logFile.lastModified() >= startedAt
+                        && ServerVersionReader.readGameVersion(configDto.getServerPath()).isPresent()) {
                     break;
                 }
             }
-            bufferedReader.close();
-        }catch (Exception e){
-            log.error("Error reading version from log file", e);
-        }
+            SwingUtilities.invokeLater(this::readVersionNumber);
+        }, "server-version-reader");
+        thread.setDaemon(true);
+        thread.start();
     }
 
     public void install(){
@@ -400,15 +393,8 @@ public class ServerTab extends JPanel {
             );
         });
 
-        //update the version number
-        new Thread(() -> {
-            try {
-                Thread.sleep(1000);
-                SwingUtilities.invokeLater(() -> readVersionNumber());
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-        }).start();
+        //update the version number once the server has written it in the new log
+        readVersionNumberAfterStart(System.currentTimeMillis());
 
         serverThread.start();
         topPanel.startButton.setText("Stop");
