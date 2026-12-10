@@ -64,11 +64,12 @@ public class HUDAndVisuals {
                 configDto.getGameUserSettingsINI().getServerSettings().setShowFloatingDamageText(showFloatingDamageTextCheckBox.isSelected())
         );
 
+        //checkbox means "allow", the ini option is inverted (DisablePvEGamma)
         allowPlayerGammaSettingsPvECheckBox.setSelected(
-                configDto.getGameUserSettingsINI().getServerSettings().getEnablePvPGamma()
+                !configDto.getGameUserSettingsINI().getServerSettings().getDisablePvEGamma()
         );
         allowPlayerGammaSettingsPvECheckBox.addActionListener(e ->
-                configDto.getGameUserSettingsINI().getServerSettings().setEnablePvPGamma(allowPlayerGammaSettingsPvECheckBox.isSelected())
+                configDto.getGameUserSettingsINI().getServerSettings().setDisablePvEGamma(!allowPlayerGammaSettingsPvECheckBox.isSelected())
         );
 
         allowMapPlayerLocationCheckBox.setSelected(
