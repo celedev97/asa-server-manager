@@ -21,7 +21,6 @@
         <!-- default profile for local builds; overridden by -Pprod (Boot 3.x rejects unresolved placeholders as profile names) -->
         <spring.profiles.active>dev</spring.profiles.active>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <intellij.version>263.8311.214</intellij.version>
         <flatlaf.version>3.8</flatlaf.version>
         <spring-cloud.version>2025.0.3</spring-cloud.version>
         <lombok.version>1.18.48</lombok.version>
@@ -49,14 +48,6 @@
             <snapshots>
                 <enabled>false</enabled>
             </snapshots>
-        </repository>
-        <repository>
-            <id>jetbrains.releases</id>
-            <url>https://www.jetbrains.com/intellij-repository/releases</url>
-        </repository>
-        <repository>
-            <id>jetbrains.3rdparty</id>
-            <url>https://cache-redirector.jetbrains.com/intellij-dependencies</url>
         </repository>
     </repositories>
 
@@ -109,17 +100,6 @@
         </dependency>
 
 
-        <!-- IntelliJ Form, used for the LayoutManager that IntelliJ GUI Designer uses -->
-        <dependency>
-            <groupId>com.jetbrains.intellij.java</groupId>
-            <artifactId>java-gui-forms-rt</artifactId>
-            <version>${intellij.version}</version>
-        </dependency>
-<!--        <dependency>-->
-<!--            <groupId>com.jetbrains.intellij.java</groupId>-->
-<!--            <artifactId>java-compiler-ant-tasks</artifactId>-->
-<!--            <version>${intellij.version}</version>-->
-<!--        </dependency>-->
 
         <dependency>
             <groupId>org.modelmapper</groupId>

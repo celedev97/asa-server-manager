@@ -27,7 +27,7 @@ As of now the installer is only for windows, we may do releases for linux later.
 
 - Java 17
 - Maven
-- IntelliJ Idea (for the GUI Designer)
+- Any Java IDE (the UI is plain Swing with MigLayout)
 
 ## Contributing
 
