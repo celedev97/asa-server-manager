@@ -98,7 +98,7 @@ public class ServerTab extends JPanel {
         scrollPaneContent.add(chatAndNotificationsAccordion, globalVerticalGBC);
 
         var hudAndVisualsAccordion = new HUDAndVisuals(configDto);
-        scrollPaneContent.add(hudAndVisualsAccordion.$$$getRootComponent$$$(), globalVerticalGBC);
+        scrollPaneContent.add(hudAndVisualsAccordion, globalVerticalGBC);
 
         if(isDev){
             var playerSettingsAccordion = new PlayerSettingsAccordion(configDto);
