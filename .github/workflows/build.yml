@@ -1,11 +1,11 @@
 name: Build JAR Artifact
 
-#on push to master or tag
+#on push to main or tag
 on:
   pull_request:
   push:
     branches:
-      - master
+      - main
     tags:
       - 'v*'
 
@@ -58,7 +58,7 @@ jobs:
   release:
     needs: build
     if: startsWith(github.ref, 'refs/tags/v')
-    uses: celedev97/asa-server-manager/.github/workflows/release.yml@master
+    uses: ./.github/workflows/release.yml
     with:
       version: ${{ github.ref_name }}
     secrets: inherit
