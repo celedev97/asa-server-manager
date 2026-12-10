@@ -30,7 +30,7 @@ jobs:
     # if tag is present adjust pom version
     - if: startsWith(github.ref, 'refs/tags/v')
       name: Correct pom version as per tag name
-      run: mvn -B versions:set -DnewVersion="${{ github.ref_name }}" -DgenerateBackupPoms=false
+      run: mvn -B versions:set -DnewVersion="${GITHUB_REF_NAME#v}" -DgenerateBackupPoms=false
         
     - name: Configure application-prod.properties
       shell: bash

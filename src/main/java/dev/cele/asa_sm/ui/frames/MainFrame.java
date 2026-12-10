@@ -250,7 +250,7 @@ public class MainFrame extends JFrame {
         statusLabel.setVerticalAlignment(SwingConstants.CENTER);
         statusBar.add(statusLabel, BorderLayout.WEST);
 
-        var versionLabel = new JLabel("v" + updateService.getCurrentVersion());
+        var versionLabel = new JLabel("v" + updateService.getCurrentVersion().replaceFirst("^v", ""));
         versionLabel.setVerticalAlignment(SwingConstants.CENTER);
         statusBar.add(versionLabel, BorderLayout.EAST);
         var isDev = Arrays.asList(environment.getActiveProfiles()).contains("dev");

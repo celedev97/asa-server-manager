@@ -31,6 +31,8 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
         run: |
+          # the tag is "v1.2.3", the installer version is "1.2.3"
+          VERSION="${VERSION#v}"
           sed -i -E "s/#define MyAppVersion \"[^\"]+\"/#define MyAppVersion \"${VERSION}\"/" innosetup/*.iss
           grep -q "#define MyAppVersion \"${VERSION}\"" innosetup/script.iss
 
