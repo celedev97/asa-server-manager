@@ -212,32 +212,31 @@ public class ServerTab extends JPanel {
         }
     }
 
-    private void readAllIniFiles(){
-        var gameUserSettingsIniFile = configDto.getServerPath()
+    private File getIniFile(String fileName){
+        return configDto.getServerPath()
                 .resolve("ShooterGame")
                 .resolve("Saved")
                 .resolve("Config")
                 .resolve("WindowsServer")
-                .resolve("GameUserSettings.ini")
+                .resolve(fileName)
                 .toFile();
+    }
 
+    private void readAllIniFiles(){
+        var gameUserSettingsIniFile = getIniFile("GameUserSettings.ini");
         if(gameUserSettingsIniFile.exists()){
             iniSerializerService.readIniFile(configDto.getGameUserSettingsINI(), gameUserSettingsIniFile);
         }
 
-        //TODO: read Game.ini
+        var gameIniFile = getIniFile("Game.ini");
+        if(gameIniFile.exists()){
+            iniSerializerService.readIniFile(configDto.getGameINI(), gameIniFile);
+        }
     }
 
     private void writeAllIniFiles(){
-        var gameUserSettingsIniFile = configDto.getServerPath()
-                .resolve("ShooterGame")
-                .resolve("Saved")
-                .resolve("Config")
-                .resolve("WindowsServer")
-                .resolve("GameUserSettings.ini")
-                .toFile();
-
-        iniSerializerService.writeIniFile(configDto.getGameUserSettingsINI(), gameUserSettingsIniFile);
+        iniSerializerService.writeIniFile(configDto.getGameUserSettingsINI(), getIniFile("GameUserSettings.ini"));
+        iniSerializerService.writeIniFile(configDto.getGameINI(), getIniFile("Game.ini"));
     }
 
 

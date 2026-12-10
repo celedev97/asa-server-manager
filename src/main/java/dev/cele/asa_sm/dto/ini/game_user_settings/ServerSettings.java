@@ -147,17 +147,17 @@ public class ServerSettings {
     @IniValue("NonPermanentDiseases")
     private Boolean nonPermanentDiseases = false;
     @IniValue("NPCNetworkStasisRangeScalePlayerCountStart")
-    private Double nPCNetworkStasisRangeScalePlayerCountStart = 0.0;
+    private Double nPCNetworkStasisRangeScalePlayerCountStart = null;
     @IniValue("NPCNetworkStasisRangeScalePlayerCountEnd")
-    private Double nPCNetworkStasisRangeScalePlayerCountEnd = 0.0;
+    private Double nPCNetworkStasisRangeScalePlayerCountEnd = null;
     @IniValue("NPCNetworkStasisRangeScalePercentEnd")
-    private Double nPCNetworkStasisRangeScalePercentEnd = 0.55;
+    private Double nPCNetworkStasisRangeScalePercentEnd = null;
     @IniValue("OnlyAutoDestroyCoreStructures")
     private Boolean onlyAutoDestroyCoreStructures = false;
     @IniValue("OnlyDecayUnsnappedCoreStructures")
     private Boolean onlyDecayUnsnappedCoreStructures = false;
     @IniValue("OverrideOfficialDifficulty")
-    private Double overrideOfficialDifficulty = 1.0;
+    private Double overrideOfficialDifficulty = 0.0;
     @IniValue("OverrideStructurePlatformPrevention")
     private Boolean overrideStructurePlatformPrevention = false;
     @IniValue("OxygenSwimSpeedStatMultiplier")
@@ -297,7 +297,7 @@ public class ServerSettings {
     @IniValue("CryopodNerfDuration")
     private Double cryopodNerfDuration = 0.0;
     @IniValue("CryopodNerfIncomingDamageMultPercent")
-    private Double cryopodNerfIncomingDamageMultPercent = 0.25;
+    private Double cryopodNerfIncomingDamageMultPercent = 0.0;
     @IniValue("EnableCryopodNerf")
     private Boolean enableCryopodNerf = false;
     @IniValue("EnableCryoSicknessPVE")
@@ -368,6 +368,9 @@ public class ServerSettings {
     private Double updateAllowedCheatersInterval = 600.0;
     @IniValue("UseExclusiveList")
     private Boolean useExclusiveList = false;
+
+    @IniValue("UseCorpseLifeSpanMultiplier") // TODO verify key (not in the fetched part of the wiki)
+    private Double useCorpseLifeSpanMultiplier = 1.0;
 
     @IniExtraMap
     Map<String, String> extraIniMap;

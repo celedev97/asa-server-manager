@@ -3,6 +3,8 @@ package dev.cele.asa_sm.dto.ini.game;
 import dev.cele.asa_sm.dto.ini.IniExtraMap;
 import dev.cele.asa_sm.dto.ini.IniSection;
 import dev.cele.asa_sm.dto.ini.IniValue;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.Map;
 
@@ -32,6 +34,7 @@ PlayerBaseStatMultipliers[<attribute>]=<multiplier>
 
 
 @IniSection("/Script/ShooterGame.ShooterGameMode")
+@Getter @Setter
 public class ShooterGameMode {
 
     //MutagenLevelBoost default values: 5, 5, 0, 0, 0, 0, 0, 5, 5, 0, 0, 0
@@ -53,7 +56,7 @@ public class ShooterGameMode {
     @IniValue("MutagenLevelBoost[5]")
     private Integer mutagenLevelBoostWater = 0;
 
-@   IniValue("MutagenLevelBoost[6]")
+@IniValue("MutagenLevelBoost[6]")
     private Integer mutagenLevelBoostTemperature = 0;
 
     @IniValue("MutagenLevelBoost[7]")
@@ -334,6 +337,121 @@ public class ShooterGameMode {
 
     @IniValue("PerLevelStatsMultiplier_DinoTamed_Affinity[11]")
     private Double perLevelStatsMultiplierDinoTamedAffinityCraftingSpeed = 1.0;
+    //endregion
+
+    //region Player / Rules (keys from ark.wiki.gg Server_configuration, Game.ini section)
+    @IniValue("PlayerHarvestingDamageMultiplier")
+    private Double playerHarvestingDamageMultiplier = 1.0;
+    @IniValue("MaxFallSpeedMultiplier")
+    private Double maxFallSpeedMultiplier = 1.0;
+    @IniValue("CraftingSkillBonusMultiplier")
+    private Double craftingSkillBonusMultiplier = 1.0;
+    @IniValue("SupplyCrateLootQualityMultiplier")
+    private Double supplyCrateLootQualityMultiplier = 1.0;
+    @IniValue("FishingLootQualityMultiplier")
+    private Double fishingLootQualityMultiplier = 1.0;
+    @IniValue("FuelConsumptionIntervalMultiplier")
+    private Double fuelConsumptionIntervalMultiplier = 1.0;
+    @IniValue("GlobalPoweredBatteryDurabilityDecreasePerSecond")
+    private Double globalPoweredBatteryDurabilityDecreasePerSecond = 3.0;
+    @IniValue("LimitNonPlayerDroppedItemsCount")
+    private Integer limitNonPlayerDroppedItemsCount = 0;
+    @IniValue("LimitNonPlayerDroppedItemsRange")
+    private Integer limitNonPlayerDroppedItemsRange = 0;
+    @IniValue("DestroyTamesOverLevelClamp")
+    private Integer destroyTamesOverLevelClamp = 0;
+
+    @IniValue("bShowCreativeMode")
+    private Boolean showCreativeMode = false;
+    @IniValue("bDisableFriendlyFire")
+    private Boolean disableFriendlyFire = false;
+    @IniValue("bPvEDisableFriendlyFire")
+    private Boolean pveDisableFriendlyFire = false;
+    @IniValue("bDisableLootCrates")
+    private Boolean disableLootCrates = false;
+    @IniValue("bUseCorpseLocator")
+    private Boolean useCorpseLocator = true;
+    @IniValue("bAllowUnlimitedRespecs")
+    private Boolean allowUnlimitedRespecs = false;
+    @IniValue("bAllowPlatformSaddleMultiFloors")
+    private Boolean allowPlatformSaddleMultiFloors = false;
+    @IniValue("bUseSingleplayerSettings")
+    private Boolean useSingleplayerSettings = false;
+
+    //custom recipes
+    @IniValue("bAllowCustomRecipes")
+    private Boolean allowCustomRecipes = true;
+    @IniValue("CustomRecipeEffectivenessMultiplier")
+    private Double customRecipeEffectivenessMultiplier = 1.0;
+    @IniValue("CustomRecipeSkillMultiplier")
+    private Double customRecipeSkillMultiplier = 1.0;
+
+    //PvP respawn interval
+    @IniValue("bIncreasePvPRespawnInterval")
+    private Boolean increasePvPRespawnInterval = true;
+    @IniValue("IncreasePvPRespawnIntervalCheckPeriod")
+    private Double increasePvPRespawnIntervalCheckPeriod = 300.0;
+    @IniValue("IncreasePvPRespawnIntervalMultiplier")
+    private Double increasePvPRespawnIntervalMultiplier = 2.0;
+    @IniValue("IncreasePvPRespawnIntervalBaseAmount")
+    private Double increasePvPRespawnIntervalBaseAmount = 60.0;
+
+    //PvP offline
+    @IniValue("PreventOfflinePvPConnectionInvincibleInterval")
+    private Double preventOfflinePvPConnectionInvincibleInterval = 5.0;
+
+    //PvE schedule (hours of the day, 0-24 decimals)
+    @IniValue("bAutoPvETimer")
+    private Boolean autoPvETimer = false;
+    @IniValue("bAutoPvEUseSystemTime")
+    private Boolean autoPvEUseSystemTime = false;
+    @IniValue("PvEStartTimeHour") // TODO verify key (not in the fetched part of the wiki)
+    private Double pveStartTimeHour = 0.0;
+    @IniValue("PvEStopTimeHour") // TODO verify key (not in the fetched part of the wiki)
+    private Double pveStopTimeHour = 0.0;
+
+    //tribes
+    @IniValue("MaxNumberOfPlayersInTribe")
+    private Integer maxNumberOfPlayersInTribe = 0;
+    @IniValue("TribeSlotReuseCooldown")
+    private Double tribeSlotReuseCooldown = 0.0;
+    @IniValue("MaxAlliancesPerTribe")
+    private Integer maxAlliancesPerTribe = 10;
+    @IniValue("MaxTribesPerAlliance")
+    private Integer maxTribesPerAlliance = 10;
+    @IniValue("bPvEAllowTribeWar")
+    private Boolean pveAllowTribeWar = true;
+    @IniValue("bPvEAllowTribeWarCancel")
+    private Boolean pveAllowTribeWarCancel = false;
+    //endregion
+
+    //region Item stat clamps (null = not clamped, not written)
+    //index table: 0 Generic Quality, 1 Armor, 2 Max Durability, 3 Weapon Damage Percent, 4 Weapon Clip Ammo,
+    //5 Hypothermal Insulation, 6 Weight, 7 Hyperthermal Insulation
+    @IniValue("ItemStatClamps[0]")
+    private Integer itemStatClampsGenericQuality = null;
+
+    @IniValue("ItemStatClamps[1]")
+    private Integer itemStatClampsArmor = null;
+
+    @IniValue("ItemStatClamps[2]")
+    private Integer itemStatClampsMaxDurability = null;
+
+    @IniValue("ItemStatClamps[3]")
+    private Integer itemStatClampsWeaponDamagePercent = null;
+
+    @IniValue("ItemStatClamps[4]")
+    private Integer itemStatClampsWeaponClipAmmo = null;
+
+    @IniValue("ItemStatClamps[5]")
+    private Integer itemStatClampsHypoInsulation = null;
+
+    @IniValue("ItemStatClamps[6]")
+    private Integer itemStatClampsWeight = null;
+
+    @IniValue("ItemStatClamps[7]")
+    private Integer itemStatClampsHyperInsulation = null;
+
     //endregion
 
     @IniExtraMap

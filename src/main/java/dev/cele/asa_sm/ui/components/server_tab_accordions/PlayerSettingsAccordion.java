@@ -3,12 +3,15 @@ package dev.cele.asa_sm.ui.components.server_tab_accordions;
 import com.intellij.uiDesigner.core.GridConstraints;
 import com.intellij.uiDesigner.core.GridLayoutManager;
 import dev.cele.asa_sm.dto.AsaServerConfigDto;
+import dev.cele.asa_sm.dto.ini.game.ShooterGameMode;
+import dev.cele.asa_sm.dto.ini.game_user_settings.ServerSettings;
 import dev.cele.asa_sm.ui.components.AccordionTopBar;
 import dev.cele.asa_sm.ui.components.forms.SliderWithText;
 
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import java.awt.*;
+import java.util.function.Consumer;
 
 public class PlayerSettingsAccordion {
     private JPanel panel1;
@@ -57,49 +60,59 @@ public class PlayerSettingsAccordion {
     }
 
     private void afterInit() {
-        enableFlyerCarryCheckBox.setSelected(configDto.getGameUserSettingsINI().getServerSettings().getAllowFlyerCarryPvE());
-        enableFlyerCarryCheckBox.addActionListener(e ->
-                configDto.getGameUserSettingsINI().getServerSettings().setAllowFlyerCarryPvE(enableFlyerCarryCheckBox.isSelected())
-        );
+        ServerSettings server = configDto.getGameUserSettingsINI().getServerSettings();
+        ShooterGameMode game = configDto.getGameINI().getShooterGameMode();
 
-        playerXPMultiplierSlider.setValue(configDto.getGameUserSettingsINI().getServerSettings().getXPMultiplier());
-        playerXPMultiplierSlider.addChangeListener(e ->
-                configDto.getGameUserSettingsINI().getServerSettings().setXPMultiplier(playerXPMultiplierSlider.getValue().doubleValue())
-        );
+        //GameUserSettings.ini [ServerSettings]
+        enableFlyerCarryCheckBox.setSelected(Boolean.TRUE.equals(server.getAllowFlyerCarryPvE()));
+        enableFlyerCarryCheckBox.addActionListener(e -> server.setAllowFlyerCarryPvE(enableFlyerCarryCheckBox.isSelected()));
 
-        playerDamageSlider.setValue(configDto.getGameUserSettingsINI().getServerSettings().getPlayerDamageMultiplier());
-        playerDamageSlider.addChangeListener(e ->
-                configDto.getGameUserSettingsINI().getServerSettings().setPlayerDamageMultiplier(playerDamageSlider.getValue().doubleValue())
-        );
+        multiplier(playerXPMultiplierSlider, 100, server.getXPMultiplier(), server::setXPMultiplier);
+        multiplier(playerDamageSlider, 10, server.getPlayerDamageMultiplier(), server::setPlayerDamageMultiplier);
+        multiplier(playerResistanceSlider, 10, server.getPlayerResistanceMultiplier(), server::setPlayerResistanceMultiplier);
+        multiplier(playerWaterDrainSlider, 10, server.getPlayerCharacterWaterDrainMultiplier(), server::setPlayerCharacterWaterDrainMultiplier);
+        multiplier(playerFoodDrainSlider, 10, server.getPlayerCharacterFoodDrainMultiplier(), server::setPlayerCharacterFoodDrainMultiplier);
+        multiplier(playerStaminaDrainSlider, 10, server.getPlayerCharacterStaminaDrainMultiplier(), server::setPlayerCharacterStaminaDrainMultiplier);
+        multiplier(playerHealthRecoverySlider, 10, server.getPlayerCharacterHealthRecoveryMultiplier(), server::setPlayerCharacterHealthRecoveryMultiplier);
 
-        playerResistanceSlider.setValue(configDto.getGameUserSettingsINI().getServerSettings().getPlayerResistanceMultiplier());
-        playerResistanceSlider.addChangeListener(e ->
-                configDto.getGameUserSettingsINI().getServerSettings().setPlayerResistanceMultiplier(playerResistanceSlider.getValue().doubleValue())
-        );
+        //Game.ini [/Script/ShooterGame.ShooterGameMode]
+        multiplier(playerHarvestingDamageSlider, 10, game.getPlayerHarvestingDamageMultiplier(), game::setPlayerHarvestingDamageMultiplier);
+        multiplier(playerCraftingSkillBonusMultiplierSlidier, 10, game.getCraftingSkillBonusMultiplier(), game::setCraftingSkillBonusMultiplier);
+        multiplier(playerMaxFallSpeedMultiplierSlider, 10, game.getMaxFallSpeedMultiplier(), game::setMaxFallSpeedMultiplier);
 
-        playerWaterDrainSlider.setValue(configDto.getGameUserSettingsINI().getServerSettings().getPlayerCharacterWaterDrainMultiplier());
-        playerWaterDrainSlider.addChangeListener(e ->
-                configDto.getGameUserSettingsINI().getServerSettings().setPlayerCharacterWaterDrainMultiplier(playerWaterDrainSlider.getValue().doubleValue())
-        );
+        //PlayerBaseStatMultipliers[0-11]
+        multiplier(basePlayerHealthMultiplierSlider, 10, game.getPlayerBaseStatMultipliersHealth(), game::setPlayerBaseStatMultipliersHealth);
+        multiplier(basePlayerStaminaMultiplierSlider, 10, game.getPlayerBaseStatMultipliersStamina(), game::setPlayerBaseStatMultipliersStamina);
+        multiplier(basePlayerTorpidityMultiplierSlider, 10, game.getPlayerBaseStatMultipliersTorpidity(), game::setPlayerBaseStatMultipliersTorpidity);
+        multiplier(basePlayerOxygenMultiplierSlider, 10, game.getPlayerBaseStatMultipliersOxygen(), game::setPlayerBaseStatMultipliersOxygen);
+        multiplier(basePlayerFoodMultiplierSlider, 10, game.getPlayerBaseStatMultipliersFood(), game::setPlayerBaseStatMultipliersFood);
+        multiplier(basePlayerWaterMultiplierSlider, 10, game.getPlayerBaseStatMultipliersWater(), game::setPlayerBaseStatMultipliersWater);
+        multiplier(basePlayerTemperatureMultiplierSlider, 10, game.getPlayerBaseStatMultipliersTemperature(), game::setPlayerBaseStatMultipliersTemperature);
+        multiplier(basePlayerWeightMultiplierSlider, 10, game.getPlayerBaseStatMultipliersWeight(), game::setPlayerBaseStatMultipliersWeight);
+        multiplier(basePlayerDamageMultiplierSlider, 10, game.getPlayerBaseStatMultipliersMeleeDamage(), game::setPlayerBaseStatMultipliersMeleeDamage);
+        multiplier(basePlayerSpeedMultiplierSlider, 10, game.getPlayerBaseStatMultipliersMovementSpeed(), game::setPlayerBaseStatMultipliersMovementSpeed);
+        multiplier(basePlayerFortitudeMultiplierSlider, 10, game.getPlayerBaseStatMultipliersFortitude(), game::setPlayerBaseStatMultipliersFortitude);
+        multiplier(basePlayerCraftingMultiplierSlider, 10, game.getPlayerBaseStatMultipliersCraftingSpeed(), game::setPlayerBaseStatMultipliersCraftingSpeed);
 
-        playerFoodDrainSlider.setValue(configDto.getGameUserSettingsINI().getServerSettings().getPlayerCharacterFoodDrainMultiplier());
-        playerFoodDrainSlider.addChangeListener(e ->
-                configDto.getGameUserSettingsINI().getServerSettings().setPlayerCharacterFoodDrainMultiplier(playerFoodDrainSlider.getValue().doubleValue())
-        );
-
-        playerStaminaDrainSlider.setValue(configDto.getGameUserSettingsINI().getServerSettings().getPlayerCharacterStaminaDrainMultiplier());
-        playerStaminaDrainSlider.addChangeListener(e ->
-                configDto.getGameUserSettingsINI().getServerSettings().setPlayerCharacterStaminaDrainMultiplier(playerStaminaDrainSlider.getValue().doubleValue())
-        );
-
-        playerHealthRecoverySlider.setValue(configDto.getGameUserSettingsINI().getServerSettings().getPlayerCharacterHealthRecoveryMultiplier());
-        playerHealthRecoverySlider.addChangeListener(e ->
-                configDto.getGameUserSettingsINI().getServerSettings().setPlayerCharacterHealthRecoveryMultiplier(playerHealthRecoverySlider.getValue().doubleValue())
-        );
-
-
+        //PerLevelStatsMultiplier_Player[0-11]
+        multiplier(perLevelPlayerHealthMultiplierSlider, 10, game.getPerLevelStatsMultiplierPlayerHealth(), game::setPerLevelStatsMultiplierPlayerHealth);
+        multiplier(perLevelPlayerStaminaMultiplierSlider, 10, game.getPerLevelStatsMultiplierPlayerStamina(), game::setPerLevelStatsMultiplierPlayerStamina);
+        multiplier(perLevelPlayerTorpidityMultiplierSlider, 10, game.getPerLevelStatsMultiplierPlayerTorpidity(), game::setPerLevelStatsMultiplierPlayerTorpidity);
+        multiplier(perLevelPlayerOxygenMultiplierSlider, 10, game.getPerLevelStatsMultiplierPlayerOxygen(), game::setPerLevelStatsMultiplierPlayerOxygen);
+        multiplier(perLevelPlayerFoodMultiplierSlider, 10, game.getPerLevelStatsMultiplierPlayerFood(), game::setPerLevelStatsMultiplierPlayerFood);
+        multiplier(perLevelPlayerWaterMultiplierSlider, 10, game.getPerLevelStatsMultiplierPlayerWater(), game::setPerLevelStatsMultiplierPlayerWater);
+        multiplier(perLevelPlayerTemperatureMultiplierSlider, 10, game.getPerLevelStatsMultiplierPlayerTemperature(), game::setPerLevelStatsMultiplierPlayerTemperature);
+        multiplier(perLevelPlayerWeightMultiplierSlider, 10, game.getPerLevelStatsMultiplierPlayerWeight(), game::setPerLevelStatsMultiplierPlayerWeight);
+        multiplier(perLevelPlayerDamageMultiplierSlider, 10, game.getPerLevelStatsMultiplierPlayerMeleeDamage(), game::setPerLevelStatsMultiplierPlayerMeleeDamage);
+        multiplier(perLevelPlayerSpeedMultiplierSlider, 10, game.getPerLevelStatsMultiplierPlayerMovementSpeed(), game::setPerLevelStatsMultiplierPlayerMovementSpeed);
+        multiplier(perLevelPlayerFortitudeMultiplierSlider, 10, game.getPerLevelStatsMultiplierPlayerFortitude(), game::setPerLevelStatsMultiplierPlayerFortitude);
+        multiplier(perLevelPlayerCraftingMultiplierSlider, 10, game.getPerLevelStatsMultiplierPlayerCraftingSpeed(), game::setPerLevelStatsMultiplierPlayerCraftingSpeed);
     }
 
+    /** loads a Double from the dto into the slider (1.0 if missing) and writes back the changes */
+    private void multiplier(SliderWithText slider, double max, Double value, Consumer<Double> setter) {
+        slider.init(0, max, 0.01, value == null ? 1.0 : value, number -> setter.accept(number.doubleValue()));
+    }
 
     {
 // GUI initializer generated by IntelliJ IDEA GUI Designer

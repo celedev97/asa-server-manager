@@ -54,12 +54,17 @@ public class IniSerializerService {
 
             log.debug("== READING SECTION " + sectionName + " ==");
 
-            if(!gameUserSettingsMap.containsKey(sectionName)){
-                log.debug(sectionName + "NOT FOUND!");
+            //ARK/UE treats section names as case insensitive (Game.ini usually has [/script/shootergame.shootergamemode])
+            var finalSectionName = sectionName;
+            var foundSectionName = gameUserSettingsMap.keySet().stream()
+                    .filter(it -> it.equalsIgnoreCase(finalSectionName))
+                    .findFirst();
+            if(foundSectionName.isEmpty()){
+                log.debug(sectionName + " NOT FOUND!");
                 continue;
             }
 
-            var sectionIniContent = gameUserSettingsMap.remove(sectionName);
+            var sectionIniContent = gameUserSettingsMap.remove(foundSectionName.get());
             var sectionFieldClass = sectionField.getType();
             sectionField.setAccessible(true);
             var sectionFieldObject = sectionField.get(iniDtoObject);

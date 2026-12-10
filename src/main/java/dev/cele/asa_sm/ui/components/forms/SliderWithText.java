@@ -50,22 +50,21 @@ public class SliderWithText extends JPanel {
     public void set(Number min, Number max, Number step){
         this.min = min;
         this.max = max;
-        this.step = step;
-        updateSlider();
+        setStep(step);
     }
 
     public void set(Number min, Number max, Number step, Number value) {
-        setValue(value);
         set(min, max, step);
+        setValue(value);
     }
 
 
     private void updateSlider(){
         var stepMultiplier = 1 / step.doubleValue();
 
-        slider.setMinimum((int)(stepMultiplier));
-        slider.setMaximum((int)(max.doubleValue() * stepMultiplier));
-        slider.setValue((int)(value.doubleValue() * stepMultiplier));
+        slider.setMinimum((int)Math.round(min.doubleValue() * stepMultiplier));
+        slider.setMaximum((int)Math.round(max.doubleValue() * stepMultiplier));
+        slider.setValue((int)Math.round(value.doubleValue() * stepMultiplier));
 
         if(stepMultiplier > 1){
             log.info("OR, min: {}, max: {}, step: {}", min, max, step);
@@ -99,7 +98,8 @@ public class SliderWithText extends JPanel {
 
         slider.addChangeListener(e -> {
             if(!Objects.equals(this.value, slider.getValue())){
-                var realValue = slider.getValue() * step.doubleValue();
+                //rounding to avoid floating point noise (3 * 0.1 = 0.30000000000000004)
+                var realValue = Math.round(slider.getValue() * step.doubleValue() * 1e6) / 1e6;
                 log.info("Slider value: {}, real value: {}", slider.getValue(), realValue);
                 numberField.setNumber(realValue);
             }
@@ -108,10 +108,19 @@ public class SliderWithText extends JPanel {
         numberField.addNumberListener(val -> {
             if(!Objects.equals(this.value, val)){
                 this.value = val;
-                slider.setValue((int)(val.doubleValue() * (1 / step.doubleValue())));
+                slider.setValue((int)Math.round(val.doubleValue() * (1 / step.doubleValue())));
             }
         });
 
+    }
+
+    /**
+     * Configures the slider and registers the listener that will receive the user changes.
+     * The initial value is set before registering the listener so that it doesn't trigger it.
+     */
+    public void init(Number min, Number max, Number step, Number value, Consumer<Number> listener) {
+        set(min, max, step, value);
+        addChangeListener(listener);
     }
 
     public void addChangeListener(Consumer<Number> listener) {
