@@ -129,6 +129,13 @@ public class RulesAccordion {
     Environment environment = SpringApplicationContext.autoWire(Environment.class);
 
     private void afterInit() {
+        noTransferFromFilteringCheckBox.setSelected(Boolean.TRUE.equals(configDto.getNoTransferFromFiltering()));
+        noTransferFromFilteringCheckBox.addActionListener(e -> configDto.setNoTransferFromFiltering(noTransferFromFilteringCheckBox.isSelected()));
+        disableCustomTributeFoldersCheckBox.setSelected(Boolean.TRUE.equals(configDto.getDisableCustomFoldersInTributeInventories()));
+        disableCustomTributeFoldersCheckBox.addActionListener(e -> configDto.setDisableCustomFoldersInTributeInventories(disableCustomTributeFoldersCheckBox.isSelected()));
+        disablePvPRailgunCheckBox.setSelected(Boolean.TRUE.equals(configDto.getDisableRailgunPVP()));
+        disablePvPRailgunCheckBox.addActionListener(e -> configDto.setDisableRailgunPVP(disablePvPRailgunCheckBox.isSelected()));
+
         enableHardcoreModeCheckBox.setSelected(configDto.getGameUserSettingsINI().getServerSettings().getServerHardcore());
         enableHardcoreModeCheckBox.addActionListener(e ->
                 configDto.getGameUserSettingsINI().getServerSettings().setServerHardcore(enableHardcoreModeCheckBox.isSelected())

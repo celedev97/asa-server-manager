@@ -1,6 +1,7 @@
 package dev.cele.asa_sm.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import dev.cele.asa_sm.Const;
 import dev.cele.asa_sm.dto.ini.game.GameINI;
 import dev.cele.asa_sm.dto.ini.game_user_settings.GameUserSettingsINI;
@@ -17,6 +18,7 @@ import java.util.function.Consumer;
 
 @Getter
 @Setter
+@JsonIgnoreProperties(ignoreUnknown = true)
 @FieldNameConstants
 @Slf4j
 public class AsaServerConfigDto {
@@ -73,7 +75,7 @@ public class AsaServerConfigDto {
     private int serverMaxPlayers = 70;
 
     private Boolean rconEnabled = false;
-    private int rconPort = 32330;
+    private int rconPort = 27020;
     private int rconServerLogBuffer = 600;
 
     @ExtraCommandLineArgument("mods")
@@ -124,9 +126,6 @@ public class AsaServerConfigDto {
     @ExtraCommandLineArgument("noundermeshkilling")
     private Boolean noUnderMeshKilling = false;
 
-    @ExtraCommandLineArgument("AllowSharedConnections")
-    private Boolean allowSharedConnections = false;
-
     @ExtraCommandLineArgument("SecureSendArKPayload")
     private Boolean creatureUploadIssueProtection = false;
 
@@ -154,14 +153,31 @@ public class AsaServerConfigDto {
     @ExtraCommandLineArgument("ServerRCONOutputTribeLogs")
     private Boolean serverRCONOutputTribeLogs = false;
 
-    @ExtraCommandLineArgument("AdminLogging")
-    private Boolean adminLogsToPublicChat = false;
-
     @ExtraCommandLineArgument("NotifyAdminCommandsInChat")
     private Boolean adminLogsToAdminChat = false;
 
     @ExtraCommandLineArgument("ServerPlatform")
     private String serverPlatform = "ALL";
+
+    //cluster / transfers
+    @ExtraCommandLineArgument("clusterid")
+    private String clusterId = null;
+
+    @ExtraCommandLineArgument("ClusterDirOverride")
+    private String clusterDirOverride = null;
+
+    @ExtraCommandLineArgument("NoTransferFromFiltering")
+    private Boolean noTransferFromFiltering = false;
+
+    @ExtraCommandLineArgument("DisableCustomFoldersInTributeInventories")
+    private Boolean disableCustomFoldersInTributeInventories = false;
+
+    @ExtraCommandLineArgument("DisableRailgunPVP")
+    private Boolean disableRailgunPVP = false;
+
+    //needed by Epic/crossplay clients to connect (no UI yet, can be set through the profile json)
+    @ExtraCommandLineArgument("PublicIPForEpic")
+    private String publicIPForEpic = null;
 
 
     private String additionalServerArgs = "";
@@ -177,11 +193,9 @@ public class AsaServerConfigDto {
         if (!serverName.isEmpty()) mainArgs.add("SessionName=" + serverName);
 
         if (!StringUtils.isEmpty(serverPassword)) mainArgs.add("ServerPassword=" + serverPassword);
-        if (!StringUtils.isEmpty(serverAdminPassword)) mainArgs.add("ServerAdminPassword=" + serverAdminPassword);
         if (!StringUtils.isEmpty(serverSpectatorPassword)) mainArgs.add("SpectatorPassword=" + serverSpectatorPassword);
 
         //networking
-        if (serverPort != 0) mainArgs.add("Port=" + serverPort);
         if (serverQueryPort != 0) mainArgs.add("QueryPort=" + serverQueryPort);
 
         //TODO: move RCON config to the ini file?
@@ -191,9 +205,23 @@ public class AsaServerConfigDto {
             mainArgs.add("RCONServerGameLogBuffer=" + rconServerLogBuffer);
         }
 
+        //on ASA the admin password must be the LAST "?" argument
+        if (!StringUtils.isEmpty(serverAdminPassword)) mainArgs.add("ServerAdminPassword=" + serverAdminPassword);
+
 
         //extra separate args
         List<String> extraArgs = new ArrayList<>();
+
+        //on ASA the port must be passed with -port, ?Port= is ignored (defaults to 7777)
+        if (serverPort != 0) extraArgs.add("-port=" + serverPort);
+
+        //flags that are required for some GameUserSettings.ini values to take effect
+        var serverSettings = gameUserSettingsINI.getServerSettings();
+        if (serverSettings != null) {
+            if (!StringUtils.isEmpty(serverSettings.getCustomDynamicConfigUrl())) extraArgs.add("-UseDynamicConfig");
+            var autoDestroyMultiplier = serverSettings.getAutoDestroyOldStructuresMultiplier();
+            if (autoDestroyMultiplier != null && autoDestroyMultiplier > 0) extraArgs.add("-AutoDestroyStructures");
+        }
 
         var extraArgsFields = Arrays.stream(this.getClass().getDeclaredFields())
                 .filter(it -> it.isAnnotationPresent(ExtraCommandLineArgument.class))

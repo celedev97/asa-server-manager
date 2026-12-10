@@ -3,6 +3,7 @@ package dev.cele.asa_sm.ui.components.server_tab_accordions;
 import com.intellij.uiDesigner.core.GridConstraints;
 import com.intellij.uiDesigner.core.GridLayoutManager;
 import com.intellij.uiDesigner.core.Spacer;
+import dev.cele.asa_sm.Const;
 import dev.cele.asa_sm.dto.AsaServerConfigDto;
 import dev.cele.asa_sm.ui.components.AccordionTopBar;
 import dev.cele.asa_sm.ui.components.forms.AutoCompleteField;
@@ -81,6 +82,8 @@ public class AdministrationAccordion {
     private JCheckBox forceRespawnDinosOnCheckBox;
     private JCheckBox enableAutoForceRespawnCheckBox;
     private JTextField textField2;
+    private JTextField clusterIdTextField;
+    private JTextField publicIPForEpicTextField;
     private JCheckBox clusterDirectoryOverrideCheckBox;
     private JCheckBox enableServerAdminLogsCheckBox;
     private JCheckBox serverAdminLogsIncludeTribeLogsCheckBox;
@@ -338,9 +341,9 @@ public class AdministrationAccordion {
             configDto.setNoUnderMeshKilling(noUnderMeshKillingCheckBox.isSelected());
         });
 
-        allowSharedConnectionsCheckBox.setSelected(configDto.getAllowSharedConnections());
+        allowSharedConnectionsCheckBox.setSelected(configDto.getGameUserSettingsINI().getServerSettings().getAllowSharedConnections());
         allowSharedConnectionsCheckBox.addActionListener(e -> {
-            configDto.setAllowSharedConnections(allowSharedConnectionsCheckBox.isSelected());
+            configDto.getGameUserSettingsINI().getServerSettings().setAllowSharedConnections(allowSharedConnectionsCheckBox.isSelected());
         });
 
         creatureUploadIssueProtectionCheckBox.setSelected(configDto.getCreatureUploadIssueProtection());
@@ -444,9 +447,9 @@ public class AdministrationAccordion {
             configDto.getGameUserSettingsINI().getServerSettings().setAllowHideDamageSourceFromLogs(allowHideDamageSourceCheckBox.isSelected());
         });
 
-        logAdminCommandsToPublicChatCheckBox.setSelected(configDto.getAdminLogsToPublicChat());
+        logAdminCommandsToPublicChatCheckBox.setSelected(configDto.getGameUserSettingsINI().getServerSettings().getAdminLogging());
         logAdminCommandsToPublicChatCheckBox.addActionListener(e -> {
-            configDto.setAdminLogsToPublicChat(logAdminCommandsToPublicChatCheckBox.isSelected());
+            configDto.getGameUserSettingsINI().getServerSettings().setAdminLogging(logAdminCommandsToPublicChatCheckBox.isSelected());
         });
 
         logAdminCommandsToAdminChatCheckBox.setSelected(configDto.getAdminLogsToAdminChat());
@@ -477,6 +480,24 @@ public class AdministrationAccordion {
             );
         });
 
+
+        publicIPForEpicTextField.setText(configDto.getPublicIPForEpic());
+        publicIPForEpicTextField.getDocument().addDocumentListener(new SimpleDocumentListener(text -> {
+            configDto.setPublicIPForEpic(StringUtils.isBlank(text) ? null : text.trim());
+        }));
+
+        //cluster settings
+        clusterIdTextField.setText(configDto.getClusterId());
+        clusterIdTextField.getDocument().addDocumentListener(new SimpleDocumentListener(text -> {
+            configDto.setClusterId(StringUtils.isBlank(text) ? null : text.trim());
+        }));
+        //the override directory is shared between all the servers managed by this app
+        clusterDirectoryOverrideCheckBox.setSelected(!StringUtils.isEmpty(configDto.getClusterDirOverride()));
+        clusterDirectoryOverrideCheckBox.addActionListener(e -> {
+            configDto.setClusterDirOverride(
+                    clusterDirectoryOverrideCheckBox.isSelected() ? Const.DATA_DIR.resolve("cluster").toAbsolutePath().toString() : null
+            );
+        });
 
         //platform settings
         String platform = configDto.getServerPlatform() == null ? "ALL" : configDto.getServerPlatform();
@@ -718,7 +739,7 @@ public class AdministrationAccordion {
         idleTimeoutSlider = new SliderWithText();
         panel10.add(idleTimeoutSlider, new GridConstraints(0, 3, 1, 1, GridConstraints.ANCHOR_CENTER, GridConstraints.FILL_HORIZONTAL, GridConstraints.SIZEPOLICY_CAN_SHRINK | GridConstraints.SIZEPOLICY_WANT_GROW, GridConstraints.SIZEPOLICY_CAN_SHRINK | GridConstraints.SIZEPOLICY_CAN_GROW, null, null, null, 0, false));
         final JPanel panel11 = new JPanel();
-        panel11.setLayout(new GridLayoutManager(5, 6, new Insets(0, 0, 0, 0), -1, -1));
+        panel11.setLayout(new GridLayoutManager(6, 6, new Insets(0, 0, 0, 0), -1, -1));
         panel9.add(panel11, new GridConstraints(1, 0, 1, 1, GridConstraints.ANCHOR_CENTER, GridConstraints.FILL_BOTH, GridConstraints.SIZEPOLICY_CAN_SHRINK | GridConstraints.SIZEPOLICY_CAN_GROW, GridConstraints.SIZEPOLICY_CAN_SHRINK | GridConstraints.SIZEPOLICY_CAN_GROW, null, null, null, 0, false));
         useBanListURLCheckBox = new JCheckBox();
         useBanListURLCheckBox.setText("Use Ban List URL");
@@ -758,6 +779,11 @@ public class AdministrationAccordion {
         enableAllPlatformsCheckBox = new JCheckBox();
         enableAllPlatformsCheckBox.setText("Enable All");
         panel11.add(enableAllPlatformsCheckBox, new GridConstraints(4, 1, 1, 1, GridConstraints.ANCHOR_WEST, GridConstraints.FILL_NONE, GridConstraints.SIZEPOLICY_CAN_SHRINK | GridConstraints.SIZEPOLICY_CAN_GROW, GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        final JLabel labelPublicIPForEpic = new JLabel();
+        labelPublicIPForEpic.setText("Public IP for Epic (crossplay)");
+        panel11.add(labelPublicIPForEpic, new GridConstraints(5, 0, 1, 1, GridConstraints.ANCHOR_WEST, GridConstraints.FILL_NONE, GridConstraints.SIZEPOLICY_FIXED, GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        publicIPForEpicTextField = new JTextField();
+        panel11.add(publicIPForEpicTextField, new GridConstraints(5, 1, 1, 5, GridConstraints.ANCHOR_WEST, GridConstraints.FILL_HORIZONTAL, GridConstraints.SIZEPOLICY_WANT_GROW, GridConstraints.SIZEPOLICY_FIXED, null, new Dimension(150, -1), null, 0, false));
         final JPanel panel12 = new JPanel();
         panel12.setLayout(new GridLayoutManager(14, 2, new Insets(0, 0, 0, 0), -1, -1));
         panel9.add(panel12, new GridConstraints(2, 0, 1, 1, GridConstraints.ANCHOR_CENTER, GridConstraints.FILL_BOTH, GridConstraints.SIZEPOLICY_CAN_SHRINK | GridConstraints.SIZEPOLICY_CAN_GROW, GridConstraints.SIZEPOLICY_CAN_SHRINK | GridConstraints.SIZEPOLICY_CAN_GROW, null, null, null, 0, false));
@@ -827,8 +853,8 @@ public class AdministrationAccordion {
         final JLabel label28 = new JLabel();
         label28.setText("(Optional)");
         panel14.add(label28, new GridConstraints(0, 2, 1, 1, GridConstraints.ANCHOR_WEST, GridConstraints.FILL_NONE, GridConstraints.SIZEPOLICY_FIXED, GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
-        final JTextField textField1 = new JTextField();
-        panel14.add(textField1, new GridConstraints(2, 1, 1, 1, GridConstraints.ANCHOR_WEST, GridConstraints.FILL_HORIZONTAL, GridConstraints.SIZEPOLICY_WANT_GROW, GridConstraints.SIZEPOLICY_FIXED, null, new Dimension(150, -1), null, 0, false));
+        clusterIdTextField = new JTextField();
+        panel14.add(clusterIdTextField, new GridConstraints(2, 1, 1, 1, GridConstraints.ANCHOR_WEST, GridConstraints.FILL_HORIZONTAL, GridConstraints.SIZEPOLICY_WANT_GROW, GridConstraints.SIZEPOLICY_FIXED, null, new Dimension(150, -1), null, 0, false));
         clusterDirectoryOverrideCheckBox = new JCheckBox();
         clusterDirectoryOverrideCheckBox.setText("Cluster Directory Override");
         panel14.add(clusterDirectoryOverrideCheckBox, new GridConstraints(2, 2, 1, 1, GridConstraints.ANCHOR_WEST, GridConstraints.FILL_NONE, GridConstraints.SIZEPOLICY_CAN_SHRINK | GridConstraints.SIZEPOLICY_CAN_GROW, GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
