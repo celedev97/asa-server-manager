@@ -16,6 +16,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          # full history and tags, needed to list the commits since the previous release
+          fetch-depth: 0
 
       # download artifact asa_sm_jar
       - uses: actions/download-artifact@v8
@@ -42,30 +45,35 @@ jobs:
           "%programfiles(x86)%\Inno Setup 6\iscc.exe" "script.iss"
         shell: cmd
 
+      - name: Write the release notes (commits since the previous tag)
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: bash .github/scripts/release-notes.sh "$VERSION" "$GITHUB_REPOSITORY" github > release_notes.md
+
       - uses: ncipollo/release-action@v1
         with:
           name: ${{ inputs.version }}
           tag: ${{ inputs.version }}
           artifacts: "innosetup/Output/*.exe"
           prerelease: true
-          generateReleaseNotes: true
+          bodyFile: release_notes.md
 
-      # posts the release notes in the #changelog channel of the Discord server (skipped if the secret is missing)
+      # posts the list of commits in the #changelog channel of the Discord server (skipped if the secret is missing)
       - name: Announce the release on Discord
         shell: bash
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
-          GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
         run: |
           if [ -z "$DISCORD_WEBHOOK" ]; then
             echo "::warning::DISCORD_CHANGELOG_WEBHOOK secret not set, skipping the Discord announcement"
             exit 0
           fi
-          url="https://github.com/$GITHUB_REPOSITORY/releases/tag/$VERSION"
-          notes=$(gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" --json body --jq .body | head -c 3800)
-          jq -n --arg v "$VERSION" --arg u "$url" --arg n "$notes" '{
+          bash .github/scripts/release-notes.sh "$VERSION" "$GITHUB_REPOSITORY" discord > discord_message.md
+          jq -n --rawfile content discord_message.md '{
             username: "GitHub Releases",
-            embeds: [{ title: ("ASA Server Manager " + $v), url: $u, description: $n, color: 3066993 }]
+            content: $content,
+            allowed_mentions: { parse: [] }
           }' > discord_payload.json
           curl -fsS -H "Content-Type: application/json" -d @discord_payload.json "$DISCORD_WEBHOOK"
