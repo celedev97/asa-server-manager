@@ -82,7 +82,7 @@ public class ServerTab extends JPanel {
 
         //top panel
         topPanel = new TopPanel(configDto);
-        scrollPaneContent.add(topPanel.$$$getRootComponent$$$(), globalVerticalGBC);
+        scrollPaneContent.add(topPanel, globalVerticalGBC);
 
         //create a group named "Administration"
         var administrationAccordion = new AdministrationAccordion(configDto);
