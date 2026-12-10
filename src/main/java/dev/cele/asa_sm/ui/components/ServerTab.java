@@ -102,7 +102,7 @@ public class ServerTab extends JPanel {
 
         if(isDev){
             var playerSettingsAccordion = new PlayerSettingsAccordion(configDto);
-            scrollPaneContent.add(playerSettingsAccordion.$$$getRootComponent$$$(), globalVerticalGBC);
+            scrollPaneContent.add(playerSettingsAccordion, globalVerticalGBC);
         }
 
         //create an empty filler panel that will fill the remaining space if there's any
