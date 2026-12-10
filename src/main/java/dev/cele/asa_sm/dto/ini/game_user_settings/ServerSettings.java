@@ -49,7 +49,7 @@ public class ServerSettings {
     @IniValue("AllowThirdPersonPlayer")
     private Boolean allowThirdPersonPlayer = true;
     @IniValue("AlwaysAllowStructurePickup")
-    private Boolean alwaysAllowStructurePickup = true;
+    private Boolean alwaysAllowStructurePickup = false;
     @IniValue("AlwaysNotifyPlayerLeft")
     private Boolean alwaysNotifyPlayerLeft = false;
     @IniValue("AutoDestroyDecayedDinos")
