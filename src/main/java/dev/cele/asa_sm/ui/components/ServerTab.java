@@ -86,7 +86,7 @@ public class ServerTab extends JPanel {
 
         //create a group named "Administration"
         var administrationAccordion = new AdministrationAccordion(configDto);
-        scrollPaneContent.add(administrationAccordion.$$$getRootComponent$$$(), globalVerticalGBC);
+        scrollPaneContent.add(administrationAccordion, globalVerticalGBC);
 
         //... other accordion groups ...
         if(isDev){
