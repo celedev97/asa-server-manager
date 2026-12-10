@@ -382,10 +382,14 @@ public class ServerTab extends JPanel {
                     JOptionPane.WARNING_MESSAGE
             );
 
-            configDto.setJustImported(false);
             if(result != JOptionPane.YES_OPTION){
-                save();
+                //the user wants to double check the settings first: don't start and keep the warning for the next attempt
+                return;
             }
+
+            //confirmed: the warning must not be shown again, and the checked settings are persisted
+            configDto.setJustImported(false);
+            save();
         }
 
         //start the server

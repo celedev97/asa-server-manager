@@ -127,13 +127,13 @@
               <text value="Random Supply Crates Points"/>
             </properties>
           </component>
-          <component id="e2326" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+          <component id="e2326" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="supplyCrateLootQualitySlider">
             <constraints>
               <grid row="5" column="1" row-span="1" col-span="2" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties/>
           </component>
-          <component id="ba3eb" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+          <component id="ba3eb" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="fishingLootQualitySlider">
             <constraints>
               <grid row="6" column="1" row-span="1" col-span="2" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
             </constraints>
@@ -171,19 +171,19 @@
               <text value="Allow Platform Saddle Multi Floors"/>
             </properties>
           </component>
-          <component id="264fc" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+          <component id="264fc" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="platformSaddleBuildAreaBoundsSlider">
             <constraints>
               <grid row="9" column="1" row-span="1" col-span="2" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties/>
           </component>
-          <component id="88950" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+          <component id="88950" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="maxGatewaysOnSaddlesSlider">
             <constraints>
               <grid row="10" column="1" row-span="1" col-span="2" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties/>
           </component>
-          <component id="f2ad6" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+          <component id="f2ad6" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="destroyTamesOverLevelSlider">
             <constraints>
               <grid row="12" column="1" row-span="1" col-span="2" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
             </constraints>
@@ -253,7 +253,7 @@
                   <text value="Max Dino Level:"/>
                 </properties>
               </component>
-              <component id="d3d0f" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="d3d0f" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="maxDinoLevelSlider">
                 <constraints>
                   <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -275,7 +275,7 @@
                   <text value="Difficulty Offset:"/>
                 </properties>
               </component>
-              <component id="6eae3" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="6eae3" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="difficultyOffsetSlider">
                 <constraints>
                   <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -413,7 +413,7 @@
                   <text value="Max Tribute Dinos"/>
                 </properties>
               </component>
-              <component id="7bdf0" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="7bdf0" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="maxTributeDinosSlider">
                 <constraints>
                   <grid row="1" column="1" row-span="1" col-span="2" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -427,7 +427,7 @@
                   <text value="Max Tribute Items"/>
                 </properties>
               </component>
-              <component id="9280a" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="9280a" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="maxTributeItemsSlider">
                 <constraints>
                   <grid row="2" column="1" row-span="1" col-span="2" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -480,7 +480,7 @@
                   <text value="Override Survivor Upload Expiration"/>
                 </properties>
               </component>
-              <component id="8d69a" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="8d69a" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="survivorUploadExpirationSlider">
                 <constraints>
                   <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -502,7 +502,7 @@
                   <text value="Override Item Upload Expiration"/>
                 </properties>
               </component>
-              <component id="98ef6" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="98ef6" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="itemUploadExpirationSlider">
                 <constraints>
                   <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -524,7 +524,7 @@
                   <text value="Override Dino Upload Expiration"/>
                 </properties>
               </component>
-              <component id="6376c" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="6376c" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="dinoUploadExpirationSlider">
                 <constraints>
                   <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -546,7 +546,7 @@
                   <text value="Override Minimum Dino Re-upload Interval"/>
                 </properties>
               </component>
-              <component id="54b59" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="54b59" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="minDinoReuploadIntervalSlider">
                 <constraints>
                   <grid row="4" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -578,7 +578,7 @@
                   <text value="Interval Check Period"/>
                 </properties>
               </component>
-              <component id="f27d4" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="f27d4" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="pvpRespawnIntervalCheckPeriodSlider">
                 <constraints>
                   <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -600,7 +600,7 @@
                   <text value="Interval Multiplier:"/>
                 </properties>
               </component>
-              <component id="fdabc" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="fdabc" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="pvpRespawnIntervalMultiplierSlider">
                 <constraints>
                   <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -622,7 +622,7 @@
                   <text value="Interval Base Amount:"/>
                 </properties>
               </component>
-              <component id="d6ae3" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="d6ae3" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="pvpRespawnIntervalBaseAmountSlider">
                 <constraints>
                   <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -675,7 +675,7 @@
                   <text value="Logout Interval"/>
                 </properties>
               </component>
-              <component id="c484e" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="c484e" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="pvpLogoutIntervalSlider">
                 <constraints>
                   <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -697,7 +697,7 @@
                   <text value="Connection Invincible Interval"/>
                 </properties>
               </component>
-              <component id="eae1d" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="eae1d" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="pvpConnectionInvincibleIntervalSlider">
                 <constraints>
                   <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -761,7 +761,7 @@
                 <properties/>
                 <border type="none"/>
                 <children>
-                  <component id="fdbe" class="dev.cele.asa_sm.ui.components.forms.TimeField">
+                  <component id="fdbe" class="dev.cele.asa_sm.ui.components.forms.TimeField" binding="pveStartTimeField">
                     <constraints>
                       <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                     </constraints>
@@ -782,7 +782,7 @@
                 <properties/>
                 <border type="none"/>
                 <children>
-                  <component id="20a8f" class="dev.cele.asa_sm.ui.components.forms.TimeField">
+                  <component id="20a8f" class="dev.cele.asa_sm.ui.components.forms.TimeField" binding="pveStopTimeField">
                     <constraints>
                       <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                     </constraints>
@@ -813,7 +813,7 @@
                   <text value="Max Players in Tribe:"/>
                 </properties>
               </component>
-              <component id="fbc13" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="fbc13" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="maxPlayersInTribeSlider">
                 <constraints>
                   <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -835,7 +835,7 @@
                   <text value="Tribe Name Change Cooldown"/>
                 </properties>
               </component>
-              <component id="c3646" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="c3646" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="tribeNameChangeCooldownSlider">
                 <constraints>
                   <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -857,7 +857,7 @@
                   <text value="Tribe Slot Reuse Cooldown"/>
                 </properties>
               </component>
-              <component id="1e679" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="1e679" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="tribeSlotReuseCooldownSlider">
                 <constraints>
                   <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -887,7 +887,7 @@
                   <text value="Max Alliances Per Tribe"/>
                 </properties>
               </component>
-              <component id="2ec3f" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="2ec3f" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="maxAlliancesPerTribeSlider">
                 <constraints>
                   <grid row="4" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -901,7 +901,7 @@
                   <text value="Max Tribes Per Alliance"/>
                 </properties>
               </component>
-              <component id="ba8ed" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="ba8ed" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="maxTribesPerAllianceSlider">
                 <constraints>
                   <grid row="5" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -964,7 +964,7 @@
                   <text value="Effectiveness Multiplier"/>
                 </properties>
               </component>
-              <component id="49b89" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="49b89" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="customRecipeEffectivenessSlider">
                 <constraints>
                   <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -986,7 +986,7 @@
                   <text value="Skill Multiplier"/>
                 </properties>
               </component>
-              <component id="b20fc" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="b20fc" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="customRecipeSkillSlider">
                 <constraints>
                   <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1018,7 +1018,7 @@
                   <text value="Enable Diseases"/>
                 </properties>
               </component>
-              <component id="9d877" class="javax.swing.JCheckBox" default-binding="true">
+              <component id="9d877" class="javax.swing.JCheckBox" binding="nonPermanentDiseasesCheckBox" default-binding="true">
                 <constraints>
                   <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1057,7 +1057,7 @@
                   <text value="Online Player Count Start"/>
                 </properties>
               </component>
-              <component id="16a52" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="16a52" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="npcStasisPlayerCountStartSlider">
                 <constraints>
                   <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1079,7 +1079,7 @@
                   <text value="Online Player Count End"/>
                 </properties>
               </component>
-              <component id="65d2c" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="65d2c" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="npcStasisPlayerCountEndSlider">
                 <constraints>
                   <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1101,7 +1101,7 @@
                   <text value="Scale Maximum"/>
                 </properties>
               </component>
-              <component id="c2c64" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="c2c64" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="npcStasisScaleMaximumSlider">
                 <constraints>
                   <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1133,7 +1133,7 @@
                   <text value="Oxygen Swim Speed Stat Multiplier"/>
                 </properties>
               </component>
-              <component id="bd22b" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="bd22b" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="oxygenSwimSpeedSlider">
                 <constraints>
                   <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1155,7 +1155,7 @@
                   <text value="Use Corpse Life Span Multiplier"/>
                 </properties>
               </component>
-              <component id="92a6d" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="92a6d" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="corpseLifeSpanSlider">
                 <constraints>
                   <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1177,7 +1177,7 @@
                   <text value="Global Powered Battery Durability"/>
                 </properties>
               </component>
-              <component id="624d9" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="624d9" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="poweredBatteryDurabilitySlider">
                 <constraints>
                   <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1199,7 +1199,7 @@
                   <text value="Fuel Consumption Interval Multiplier"/>
                 </properties>
               </component>
-              <component id="4efab" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="4efab" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="fuelConsumptionIntervalSlider">
                 <constraints>
                   <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1221,7 +1221,7 @@
                   <text value="Limit Non Player Dropped Item Range"/>
                 </properties>
               </component>
-              <component id="39d00" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="39d00" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="limitDroppedItemRangeSlider">
                 <constraints>
                   <grid row="4" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1243,7 +1243,7 @@
                   <text value="Limit Non Player Dropped Items Count"/>
                 </properties>
               </component>
-              <component id="f28d7" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="f28d7" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="limitDroppedItemsCountSlider">
                 <constraints>
                   <grid row="5" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1288,7 +1288,7 @@
                   <text value="Duration"/>
                 </properties>
               </component>
-              <component id="b0281" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="b0281" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="cryopodNerfDurationSlider">
                 <constraints>
                   <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1310,7 +1310,7 @@
                   <text value="Outgoing Damage Multiplier"/>
                 </properties>
               </component>
-              <component id="2407e" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="2407e" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="cryopodNerfOutgoingDamageSlider">
                 <constraints>
                   <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1332,7 +1332,7 @@
                   <text value="Incoming Damage Multipier Percent"/>
                 </properties>
               </component>
-              <component id="93983" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="93983" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="cryopodNerfIncomingDamageSlider">
                 <constraints>
                   <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1372,7 +1372,7 @@
                   <text value="Generic Quality"/>
                 </properties>
               </component>
-              <component id="b01cc" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="b01cc" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="clampGenericQualitySlider">
                 <constraints>
                   <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1386,7 +1386,7 @@
                   <text value="Weight"/>
                 </properties>
               </component>
-              <component id="714d5" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="714d5" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="clampWeightSlider">
                 <constraints>
                   <grid row="1" column="3" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1400,7 +1400,7 @@
                   <text value="Armor"/>
                 </properties>
               </component>
-              <component id="7d6bd" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="7d6bd" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="clampArmorSlider">
                 <constraints>
                   <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1414,7 +1414,7 @@
                   <text value="Max Durability"/>
                 </properties>
               </component>
-              <component id="fab5a" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="fab5a" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="clampMaxDurabilitySlider">
                 <constraints>
                   <grid row="2" column="3" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1428,7 +1428,7 @@
                   <text value="Weapon Damage Percent"/>
                 </properties>
               </component>
-              <component id="48e70" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="48e70" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="clampWeaponDamageSlider">
                 <constraints>
                   <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1442,7 +1442,7 @@
                   <text value="Weapon Clip Ammo"/>
                 </properties>
               </component>
-              <component id="a587f" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="a587f" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="clampWeaponClipAmmoSlider">
                 <constraints>
                   <grid row="3" column="3" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1456,7 +1456,7 @@
                   <text value="Hypo Insulation"/>
                 </properties>
               </component>
-              <component id="937cf" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="937cf" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="clampHypoInsulationSlider">
                 <constraints>
                   <grid row="4" column="1" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
@@ -1470,7 +1470,7 @@
                   <text value="Hyper Insulation"/>
                 </properties>
               </component>
-              <component id="4cbb5" class="dev.cele.asa_sm.ui.components.forms.SliderWithText">
+              <component id="4cbb5" class="dev.cele.asa_sm.ui.components.forms.SliderWithText" binding="clampHyperInsulationSlider">
                 <constraints>
                   <grid row="4" column="3" row-span="1" col-span="1" vsize-policy="3" hsize-policy="7" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
                 </constraints>
