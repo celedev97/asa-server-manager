@@ -14,7 +14,6 @@ import net.miginfocom.swing.MigLayout;
 import org.apache.commons.lang3.StringUtils;
 
 import javax.swing.*;
-import javax.swing.text.JTextComponent;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -65,7 +64,7 @@ public class AdministrationAccordion extends AccordionPanel {
 
         form.add(new JLabel("Server Name:"));
         var lengthLabel = new JLabel("0");
-        var nameField = textField(form, configDto::getServerName, configDto::setServerName);
+        var nameField = form.boundTextField(configDto::getServerName, configDto::setServerName);
         nameField.getDocument().addDocumentListener(new SimpleDocumentListener(text -> lengthLabel.setText(String.valueOf(text.length()))));
         form.onReload(() -> lengthLabel.setText(String.valueOf(nameField.getText().length())));
         form.add(nameField, "span 4, growx");
@@ -73,17 +72,17 @@ public class AdministrationAccordion extends AccordionPanel {
         form.add(lengthLabel);
 
         form.add(new JLabel("Server Password:"));
-        form.add(passwordField(form, configDto::getServerPassword, text -> {
+        form.add(form.boundPasswordField(configDto::getServerPassword, text -> {
             configDto.setServerPassword(text);
             configDto.getGameUserSettingsINI().getServerSettings().setServerPassword(text);
         }), "growx");
         form.add(new JLabel("Admin Password:"));
-        form.add(passwordField(form, configDto::getServerAdminPassword, text -> {
+        form.add(form.boundPasswordField(configDto::getServerAdminPassword, text -> {
             configDto.setServerAdminPassword(text);
             configDto.getGameUserSettingsINI().getServerSettings().setServerAdminPassword(text);
         }), "growx");
         form.add(new JLabel("Spectator Password:"));
-        form.add(passwordField(form, configDto::getServerSpectatorPassword, text -> {
+        form.add(form.boundPasswordField(configDto::getServerSpectatorPassword, text -> {
             configDto.setServerSpectatorPassword(text);
             configDto.getGameUserSettingsINI().getServerSettings().setSpectatorPassword(text);
         }), "growx, span 2");
@@ -118,7 +117,7 @@ public class AdministrationAccordion extends AccordionPanel {
         var form = new SettingsForm("wrap 3, fillx, insets 0", "[left][grow,fill][]");
 
         form.add(new JLabel("Map Name or Mod Map Path:"));
-        form.add(bindText(form, new AutoCompleteField(), configDto::getMap, configDto::setMap), "span 2, growx");
+        form.add(form.bindText(new AutoCompleteField(), configDto::getMap, configDto::setMap), "span 2, growx");
 
         form.add(new JLabel("Mod IDs:"));
         var write = form.binding(configDto::setModIds);
@@ -151,7 +150,7 @@ public class AdministrationAccordion extends AccordionPanel {
         var form = new SettingsForm("wrap 5, fillx, insets 0", "[left][grow,fill][left][][]");
 
         form.add(new JLabel("Auto Save Period"));
-        form.add(slider(form, 1, 720, 0.5, () -> s.get().getAutoSavePeriodMinutes(),
+        form.add(form.boundSlider(1, 720, 0.5, () -> s.get().getAutoSavePeriodMinutes(),
                 mins -> s.get().setAutoSavePeriodMinutes(mins.doubleValue())), "growx");
         form.add(new JLabel("minutes"));
         var backupNowButton = new JButton("Backup Now");
@@ -162,7 +161,7 @@ public class AdministrationAccordion extends AccordionPanel {
         form.add(restoreButton, "growx");
 
         form.add(new JLabel("Backup Quantity"));
-        form.add(slider(form, 0, 20, 1, configDto::getMaxBackupQuantity,
+        form.add(form.boundSlider(0, 20, 1, configDto::getMaxBackupQuantity,
                 val -> configDto.setMaxBackupQuantity(val.intValue())), "span 4, growx");
         return form;
     }
@@ -179,7 +178,7 @@ public class AdministrationAccordion extends AccordionPanel {
         counters.add(lengthLabel);
         form.add(counters, "span, growx");
 
-        var area = bindText(form, new JTextArea(),
+        var area = form.bindText(new JTextArea(),
                 () -> configDto.getGameUserSettingsINI().getMessageOfTheDay().getMessage(),
                 text -> configDto.getGameUserSettingsINI().getMessageOfTheDay().setMessage(text));
         Runnable updateCounters = () -> {
@@ -191,7 +190,7 @@ public class AdministrationAccordion extends AccordionPanel {
         form.add(area, "span, growx, hmin 50");
 
         form.add(new JLabel("Duration"));
-        form.add(slider(form, 1, 60, 1, () -> configDto.getGameUserSettingsINI().getMessageOfTheDay().getDuration(),
+        form.add(form.boundSlider(1, 60, 1, () -> configDto.getGameUserSettingsINI().getMessageOfTheDay().getDuration(),
                 number -> configDto.getGameUserSettingsINI().getMessageOfTheDay().setDuration(number.intValue())), "growx");
         form.add(new JLabel("seconds"));
         return form;
@@ -201,7 +200,7 @@ public class AdministrationAccordion extends AccordionPanel {
         var form = new SettingsForm("wrap 2, fillx, insets 0", "[left][grow,fill]");
 
         //interval in days; written only while the event is enabled (0 means disabled)
-        var intervalSlider = slider(form, 1, 1000, 1,
+        var intervalSlider = form.boundSlider(1, 1000, 1,
                 () -> s.get().getExtinctionEventTimeInterval() == 0 ? 1 : s.get().getExtinctionEventTimeInterval() / SECONDS_TO_DAYS,
                 number -> {
                     if (s.get().getExtinctionEventTimeInterval() != 0L)
@@ -228,9 +227,9 @@ public class AdministrationAccordion extends AccordionPanel {
     private SettingsForm playersAndIdle() {
         var form = new SettingsForm("wrap 4, fillx, insets 0", "[left][grow,fill][left][grow,fill]");
         form.add(new JLabel("Max Players"));
-        form.add(slider(form, 1, 250, 1, configDto::getServerMaxPlayers, number -> configDto.setServerMaxPlayers(number.intValue())), "growx");
+        form.add(form.boundSlider(1, 250, 1, configDto::getServerMaxPlayers, number -> configDto.setServerMaxPlayers(number.intValue())), "growx");
         form.checkbox("Enable Idle Timeout", configDto::getEnableIdlePlayerKick, configDto::setEnableIdlePlayerKick);
-        form.add(slider(form, 1, 7200, 1,
+        form.add(form.boundSlider(1, 7200, 1,
                 () -> configDto.getGameUserSettingsINI().getServerSettings().getKickIdlePlayersPeriod(),
                 number -> configDto.getGameUserSettingsINI().getServerSettings().setKickIdlePlayersPeriod(number.doubleValue())), "growx");
         return form;
@@ -263,7 +262,7 @@ public class AdministrationAccordion extends AccordionPanel {
     /** A checkbox that enables an URL (with a default value) followed by the text field holding it. */
     private void urlRow(SettingsForm form, String text, String defaultUrl, Supplier<String> getter, Consumer<String> setter) {
         form.checkbox(text, () -> !StringUtils.isEmpty(getter.get()), selected -> setter.accept(selected ? defaultUrl : null));
-        form.add(textField(form, getter, url -> setter.accept(StringUtils.isEmpty(url) ? null : url)), "growx");
+        form.add(form.boundTextField(getter, url -> setter.accept(StringUtils.isEmpty(url) ? null : url)), "growx");
     }
 
     private JPanel platforms(SettingsForm form) {
@@ -363,7 +362,7 @@ public class AdministrationAccordion extends AccordionPanel {
 
         // auto force respawn, full width
         //interval in hours; written only while the auto respawn is enabled (0 means disabled)
-        var respawnSlider = slider(form, 1, 720, 1,
+        var respawnSlider = form.boundSlider(1, 720, 1,
                 () -> s.get().getServerAutoForceRespawnWildDinosInterval() == 0f
                         ? 24
                         : s.get().getServerAutoForceRespawnWildDinosInterval() / SECONDS_TO_HOURS,
@@ -391,7 +390,7 @@ public class AdministrationAccordion extends AccordionPanel {
         form.add(new JLabel("NOTE: Alternate Directory is usually used for advanced cluster setup, don't use it unless you know what you're doing"), "span 3");
 
         form.add(new JLabel("Cross-Ark Data Cluster ID:"));
-        form.add(textField(form, configDto::getClusterId, text -> configDto.setClusterId(StringUtils.isBlank(text) ? null : text.trim())), "growx");
+        form.add(form.boundTextField(configDto::getClusterId, text -> configDto.setClusterId(StringUtils.isBlank(text) ? null : text.trim())), "growx");
         //the override directory is shared between all the servers managed by this app
         form.checkbox("Cluster Directory Override",
                 () -> !StringUtils.isEmpty(configDto.getClusterDirOverride()),
@@ -458,43 +457,4 @@ public class AdministrationAccordion extends AccordionPanel {
 
     // endregion
 
-    // region unlabeled bound fields (SettingsForm only offers labeled ones)
-
-    private static String nz(String value) {
-        return value == null ? "" : value;
-    }
-
-    private static <T extends JTextComponent> T bindText(SettingsForm form, T field, Supplier<String> getter, Consumer<String> setter) {
-        var write = form.binding(setter);
-        form.onReload(() -> field.setText(nz(getter.get())));
-        field.getDocument().addDocumentListener(new SimpleDocumentListener(write::accept));
-        return field;
-    }
-
-    private static JTextField textField(SettingsForm form, Supplier<String> getter, Consumer<String> setter) {
-        return bindText(form, new JTextField(), getter, setter);
-    }
-
-    private static JPasswordField passwordField(SettingsForm form, Supplier<String> getter, Consumer<String> setter) {
-        var field = bindText(form, new JPasswordField(), getter, setter);
-        field.putClientProperty("PasswordField.showRevealButton", true);
-        return field;
-    }
-
-    /** A slider with its number field; {@code setter} may be null when the value is not written back. */
-    private static SliderWithText slider(SettingsForm form, Number min, Number max, Number step,
-                                         Supplier<? extends Number> getter, Consumer<Number> setter) {
-        var slider = new SliderWithText();
-        slider.set(min, max, step);
-        form.onReload(() -> {
-            var value = getter.get();
-            slider.setValue(value == null ? min : value);
-        });
-        if (setter != null) {
-            slider.addChangeListener(form.binding(setter));
-        }
-        return slider;
-    }
-
-    // endregion
 }

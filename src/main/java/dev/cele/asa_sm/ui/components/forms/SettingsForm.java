@@ -1,12 +1,15 @@
 package dev.cele.asa_sm.ui.components.forms;
 
+import dev.cele.asa_sm.ui.listeners.SimpleDocumentListener;
 import net.miginfocom.swing.MigLayout;
 
 import javax.swing.*;
+import javax.swing.text.JTextComponent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import java.util.regex.Pattern;
 
 /**
  * A panel that builds a settings form and binds every field to a getter/setter pair.
@@ -14,8 +17,16 @@ import java.util.function.Supplier;
  * Values are read from the getters only when {@link #reload()} is called (the DTO is usually
  * filled after the UI is built), and every user change is written back through the setter.
  * Writes triggered by {@link #reload()} itself are ignored.
+ * <p>
+ * Two families of methods:
+ * <ul>
+ *     <li>{@code checkbox}, {@code slider}, {@code text}... create, bind <b>and add</b> a field (with its label)</li>
+ *     <li>{@code bound*} create and bind a field <b>without adding it</b>, for custom layouts</li>
+ * </ul>
  */
 public class SettingsForm extends JPanel {
+    private static final Pattern TIME_PATTERN = Pattern.compile("^(\\d{1,2}):(\\d{2})$");
+
     private final List<Runnable> loaders = new ArrayList<>();
     private boolean loading = false;
 
@@ -23,15 +34,34 @@ public class SettingsForm extends JPanel {
         setLayout(new MigLayout(layoutConstraints, columnConstraints));
     }
 
+    // region factories
+
     /** "Label | field" rows, the field column takes all the remaining width. */
     public static SettingsForm labeled() {
-        return new SettingsForm("wrap 2, fillx, insets 0", "[left][grow,fill]");
+        return columns(1);
+    }
+
+    /** {@code pairs} "label | field" pairs per row, filled row by row. */
+    public static SettingsForm columns(int pairs) {
+        return new SettingsForm("wrap " + (pairs * 2) + ", fillx, insets 0", "[left][grow,fill]".repeat(pairs));
+    }
+
+    /** "Label | field | unit" rows, see {@link #slider(String, String, Number, Number, Number, Supplier, Consumer)}. */
+    public static SettingsForm labeledWithUnit() {
+        return new SettingsForm("wrap 3, fillx, insets 0", "[left][grow,fill][left]");
     }
 
     /** A grid of {@code columns} equally wide columns, useful for checkboxes. */
     public static SettingsForm grid(int columns) {
         return new SettingsForm("wrap " + columns + ", fillx, insets 0", "[grow,sg col,left]".repeat(columns));
     }
+
+    /** A vertical stack of full width components (usually nested forms). */
+    public static SettingsForm stack() {
+        return new SettingsForm("wrap 1, fillx, insets 0", "[grow,fill]");
+    }
+
+    // endregion
 
     // region loading
 
@@ -45,7 +75,13 @@ public class SettingsForm extends JPanel {
         }
     }
 
-    private <T> Consumer<T> unlessLoading(Consumer<T> setter) {
+    /** Registers extra loading logic for components that are bound by hand. */
+    public void onReload(Runnable loader) {
+        loaders.add(loader);
+    }
+
+    /** Wraps a setter so that it's skipped while {@link #reload()} is running, for components bound by hand. */
+    public <T> Consumer<T> binding(Consumer<T> setter) {
         return value -> {
             if (!loading) setter.accept(value);
         };
@@ -53,7 +89,63 @@ public class SettingsForm extends JPanel {
 
     // endregion
 
-    // region fields
+    // region bound fields, not added to the form
+
+    /** Binds any text component (text field, password, text area, autocomplete...) to a String. */
+    public <T extends JTextComponent> T bindText(T field, Supplier<String> getter, Consumer<String> setter) {
+        Consumer<String> write = binding(setter);
+        onReload(() -> field.setText(getter.get() == null ? "" : getter.get()));
+        field.getDocument().addDocumentListener(new SimpleDocumentListener(write));
+        return field;
+    }
+
+    public JTextField boundTextField(Supplier<String> getter, Consumer<String> setter) {
+        return bindText(new JTextField(), getter, setter);
+    }
+
+    /** A password field with FlatLaf's reveal button. */
+    public JPasswordField boundPasswordField(Supplier<String> getter, Consumer<String> setter) {
+        var field = bindText(new JPasswordField(), getter, setter);
+        field.putClientProperty("PasswordField.showRevealButton", true);
+        return field;
+    }
+
+    /** A slider with its number field; {@code setter} may be null when the value is written by other components. */
+    public SliderWithText boundSlider(Number min, Number max, Number step,
+                                      Supplier<? extends Number> getter, Consumer<Number> setter) {
+        var slider = new SliderWithText();
+        slider.set(min, max, step);
+        onReload(() -> {
+            var value = getter.get();
+            slider.setValue(value == null ? min : value);
+        });
+        if (setter != null) {
+            slider.addChangeListener(binding(setter));
+        }
+        return slider;
+    }
+
+    /** A HH:mm field bound to an hour of the day stored as a decimal number (6:30 = 6.5). */
+    public TimeField boundTimeField(Supplier<Double> getter, Consumer<Double> setter) {
+        var field = new TimeField();
+        onReload(() -> {
+            var hours = getter.get();
+            var totalMinutes = (int) Math.round((hours == null ? 0 : hours) * 60);
+            field.setText(String.format("%02d:%02d", totalMinutes / 60, totalMinutes % 60));
+        });
+        Consumer<Double> write = binding(setter);
+        field.getDocument().addDocumentListener(new SimpleDocumentListener(text -> {
+            var match = TIME_PATTERN.matcher(text.trim());
+            if (match.matches()) {
+                write.accept(Integer.parseInt(match.group(1)) + Integer.parseInt(match.group(2)) / 60.0);
+            }
+        }));
+        return field;
+    }
+
+    // endregion
+
+    // region fields added to the form
 
     public JCheckBox checkbox(String text, Supplier<Boolean> getter, Consumer<Boolean> setter) {
         return checkbox(text, getter, setter, "");
@@ -61,8 +153,8 @@ public class SettingsForm extends JPanel {
 
     public JCheckBox checkbox(String text, Supplier<Boolean> getter, Consumer<Boolean> setter, String constraints) {
         var checkBox = new JCheckBox(text);
-        var write = unlessLoading(setter);
-        loaders.add(() -> checkBox.setSelected(Boolean.TRUE.equals(getter.get())));
+        Consumer<Boolean> write = binding(setter);
+        onReload(() -> checkBox.setSelected(Boolean.TRUE.equals(getter.get())));
         checkBox.addActionListener(e -> write.accept(checkBox.isSelected()));
         add(checkBox, constraints);
         return checkBox;
@@ -70,48 +162,38 @@ public class SettingsForm extends JPanel {
 
     /** A checkbox whose meaning is the opposite of the stored value (e.g. "Enable X" bound to "DisableX"). */
     public JCheckBox checkboxInverted(String text, Supplier<Boolean> getter, Consumer<Boolean> setter) {
-        return checkbox(text, () -> !Boolean.TRUE.equals(getter.get()), value -> setter.accept(!value));
+        return checkboxInverted(text, getter, setter, "");
+    }
+
+    public JCheckBox checkboxInverted(String text, Supplier<Boolean> getter, Consumer<Boolean> setter, String constraints) {
+        return checkbox(text, () -> !Boolean.TRUE.equals(getter.get()), value -> setter.accept(!value), constraints);
     }
 
     public SliderWithText slider(String label, Number min, Number max, Number step,
                                  Supplier<? extends Number> getter, Consumer<Double> setter) {
-        var slider = new SliderWithText();
-        slider.set(min, max, step);
-        var write = unlessLoading(setter);
-        loaders.add(() -> {
-            var value = getter.get();
-            slider.setValue(value == null ? min : value);
-        });
-        slider.addChangeListener(value -> write.accept(value.doubleValue()));
-        addLabeled(label, slider);
+        return addLabeled(label, boundSlider(min, max, step, getter, value -> setter.accept(value.doubleValue())));
+    }
+
+    /** A slider followed by a unit label ("x", "minutes"...), for {@link #labeledWithUnit()} forms. */
+    public SliderWithText slider(String label, String unit, Number min, Number max, Number step,
+                                 Supplier<? extends Number> getter, Consumer<Double> setter) {
+        var slider = slider(label, min, max, step, getter, setter);
+        add(new JLabel(unit));
         return slider;
     }
 
     public JTextField text(String label, Supplier<String> getter, Consumer<String> setter) {
-        var field = new JTextField();
-        var write = unlessLoading(setter);
-        loaders.add(() -> field.setText(getter.get() == null ? "" : getter.get()));
-        field.getDocument().addDocumentListener(new SimpleDocumentListener(() -> write.accept(field.getText())));
-        addLabeled(label, field);
-        return field;
+        return addLabeled(label, boundTextField(getter, setter));
     }
 
     public JPasswordField password(String label, Supplier<String> getter, Consumer<String> setter) {
-        var field = new JPasswordField();
-        var write = unlessLoading(setter);
-        loaders.add(() -> field.setText(getter.get() == null ? "" : getter.get()));
-        field.getDocument().addDocumentListener(new SimpleDocumentListener(() -> write.accept(new String(field.getPassword()))));
-        addLabeled(label, field);
-        return field;
+        return addLabeled(label, boundPasswordField(getter, setter));
     }
 
     public JTextArea textArea(String label, int rows, Supplier<String> getter, Consumer<String> setter) {
-        var area = new JTextArea(rows, 0);
+        var area = bindText(new JTextArea(rows, 0), getter, setter);
         area.setLineWrap(true);
         area.setWrapStyleWord(true);
-        var write = unlessLoading(setter);
-        loaders.add(() -> area.setText(getter.get() == null ? "" : getter.get()));
-        area.getDocument().addDocumentListener(new SimpleDocumentListener(() -> write.accept(area.getText())));
         addLabeled(label, new JScrollPane(area));
         return area;
     }
@@ -120,26 +202,28 @@ public class SettingsForm extends JPanel {
     public NumberField number(String label, boolean integer, Supplier<? extends Number> getter, Consumer<Number> setter) {
         var field = new NumberField(0);
         field.setIsInteger(integer);
-        var write = unlessLoading(setter);
-        loaders.add(() -> {
+        onReload(() -> {
             var value = getter.get();
             field.setNumber(value == null ? 0 : value);
         });
-        field.addNumberListener(write::accept);
-        addLabeled(label, field);
-        return field;
+        field.addNumberListener(binding(setter));
+        return addLabeled(label, field);
     }
 
     public <T> JComboBox<T> combo(String label, T[] options, Supplier<T> getter, Consumer<T> setter) {
         var combo = new JComboBox<>(options);
-        var write = unlessLoading(setter);
-        loaders.add(() -> combo.setSelectedItem(getter.get()));
+        Consumer<T> write = binding(setter);
+        onReload(() -> combo.setSelectedItem(getter.get()));
         combo.addActionListener(e -> {
             @SuppressWarnings("unchecked") T selected = (T) combo.getSelectedItem();
             write.accept(selected);
         });
-        addLabeled(label, combo);
-        return combo;
+        return addLabeled(label, combo);
+    }
+
+    /** A HH:mm field with its label, see {@link #boundTimeField(Supplier, Consumer)}. */
+    public TimeField time(String label, Supplier<Double> getter, Consumer<Double> setter) {
+        return addLabeled(label, boundTimeField(getter, setter));
     }
 
     /** A free text line spanning the whole row (notes, warnings...). */
@@ -147,16 +231,6 @@ public class SettingsForm extends JPanel {
         var label = new JLabel(text);
         add(label, "span, growx");
         return label;
-    }
-
-    /** Registers extra loading logic for components that are bound by hand. */
-    public void onReload(Runnable loader) {
-        loaders.add(loader);
-    }
-
-    /** Wraps a setter so that it's skipped while {@link #reload()} is running, for components bound by hand. */
-    public <T> Consumer<T> binding(Consumer<T> setter) {
-        return unlessLoading(setter);
     }
 
     /** Adds a nested form inside a titled border, spanning the whole row. It's reloaded together with this form. */

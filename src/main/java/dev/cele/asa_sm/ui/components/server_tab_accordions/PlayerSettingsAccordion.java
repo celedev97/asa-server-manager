@@ -36,7 +36,7 @@ public class PlayerSettingsAccordion extends AccordionPanel {
         multiplier(form, "Max Fall Speed Multiplier", 10, () -> g.get().getMaxFallSpeedMultiplier(), v -> g.get().setMaxFallSpeedMultiplier(v));
 
         //PlayerBaseStatMultipliers[0-11]
-        var base = stats();
+        var base = SettingsForm.columns(2);
         multiplier(base, "Health", 10, () -> g.get().getPlayerBaseStatMultipliersHealth(), v -> g.get().setPlayerBaseStatMultipliersHealth(v));
         multiplier(base, "Temperature", 10, () -> g.get().getPlayerBaseStatMultipliersTemperature(), v -> g.get().setPlayerBaseStatMultipliersTemperature(v));
         multiplier(base, "Stamina", 10, () -> g.get().getPlayerBaseStatMultipliersStamina(), v -> g.get().setPlayerBaseStatMultipliersStamina(v));
@@ -52,7 +52,7 @@ public class PlayerSettingsAccordion extends AccordionPanel {
         form.section("Base Stats", base);
 
         //PerLevelStatsMultiplier_Player[0-11]
-        var perLevel = stats();
+        var perLevel = SettingsForm.columns(2);
         multiplier(perLevel, "Health", 10, () -> g.get().getPerLevelStatsMultiplierPlayerHealth(), v -> g.get().setPerLevelStatsMultiplierPlayerHealth(v));
         multiplier(perLevel, "Temperature", 10, () -> g.get().getPerLevelStatsMultiplierPlayerTemperature(), v -> g.get().setPerLevelStatsMultiplierPlayerTemperature(v));
         multiplier(perLevel, "Stamina", 10, () -> g.get().getPerLevelStatsMultiplierPlayerStamina(), v -> g.get().setPerLevelStatsMultiplierPlayerStamina(v));
@@ -68,11 +68,6 @@ public class PlayerSettingsAccordion extends AccordionPanel {
         form.section("Stats Per Level", perLevel);
 
         setContent(form);
-    }
-
-    /** two columns of "label | slider", filled row by row */
-    private static SettingsForm stats() {
-        return new SettingsForm("wrap 4, fillx, insets 0", "[left][grow,fill][left][grow,fill]");
     }
 
     /** a 0..max slider (1.0 if the value is missing) bound to a Double */
