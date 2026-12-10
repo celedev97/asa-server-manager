@@ -96,9 +96,77 @@ public class SettingsForm extends JPanel {
         return field;
     }
 
+    public JPasswordField password(String label, Supplier<String> getter, Consumer<String> setter) {
+        var field = new JPasswordField();
+        var write = unlessLoading(setter);
+        loaders.add(() -> field.setText(getter.get() == null ? "" : getter.get()));
+        field.getDocument().addDocumentListener(new SimpleDocumentListener(() -> write.accept(new String(field.getPassword()))));
+        addLabeled(label, field);
+        return field;
+    }
+
+    public JTextArea textArea(String label, int rows, Supplier<String> getter, Consumer<String> setter) {
+        var area = new JTextArea(rows, 0);
+        area.setLineWrap(true);
+        area.setWrapStyleWord(true);
+        var write = unlessLoading(setter);
+        loaders.add(() -> area.setText(getter.get() == null ? "" : getter.get()));
+        area.getDocument().addDocumentListener(new SimpleDocumentListener(() -> write.accept(area.getText())));
+        addLabeled(label, new JScrollPane(area));
+        return area;
+    }
+
+    /** A number field; {@code integer} decides if decimals are accepted. */
+    public NumberField number(String label, boolean integer, Supplier<? extends Number> getter, Consumer<Number> setter) {
+        var field = new NumberField(0);
+        field.setIsInteger(integer);
+        var write = unlessLoading(setter);
+        loaders.add(() -> {
+            var value = getter.get();
+            field.setNumber(value == null ? 0 : value);
+        });
+        field.addNumberListener(write::accept);
+        addLabeled(label, field);
+        return field;
+    }
+
+    public <T> JComboBox<T> combo(String label, T[] options, Supplier<T> getter, Consumer<T> setter) {
+        var combo = new JComboBox<>(options);
+        var write = unlessLoading(setter);
+        loaders.add(() -> combo.setSelectedItem(getter.get()));
+        combo.addActionListener(e -> {
+            @SuppressWarnings("unchecked") T selected = (T) combo.getSelectedItem();
+            write.accept(selected);
+        });
+        addLabeled(label, combo);
+        return combo;
+    }
+
+    /** A free text line spanning the whole row (notes, warnings...). */
+    public JLabel note(String text) {
+        var label = new JLabel(text);
+        add(label, "span, growx");
+        return label;
+    }
+
+    /** Registers extra loading logic for components that are bound by hand. */
+    public void onReload(Runnable loader) {
+        loaders.add(loader);
+    }
+
+    /** Wraps a setter so that it's skipped while {@link #reload()} is running, for components bound by hand. */
+    public <T> Consumer<T> binding(Consumer<T> setter) {
+        return unlessLoading(setter);
+    }
+
     /** Adds a nested form inside a titled border, spanning the whole row. It's reloaded together with this form. */
     public SettingsForm section(String title, SettingsForm inner) {
         inner.setBorder(BorderFactory.createTitledBorder(title));
+        return embed(inner);
+    }
+
+    /** Adds a nested form without border, spanning the whole row. It's reloaded together with this form. */
+    public SettingsForm embed(SettingsForm inner) {
         loaders.add(inner::reload);
         add(inner, "span, growx");
         return inner;
