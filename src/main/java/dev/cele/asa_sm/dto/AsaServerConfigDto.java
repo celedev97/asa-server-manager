@@ -241,7 +241,7 @@ public class AsaServerConfigDto {
 
                     var ignore = false;
 
-                    ignore = Objects.equals(ignoreIfValue, realValue.toString());
+                    ignore = realValue != null && Objects.equals(ignoreIfValue, realValue.toString());
 
                     if(ignore) continue;
                 }
@@ -263,6 +263,12 @@ public class AsaServerConfigDto {
             } catch (IllegalAccessException e) {
                 log.error("Error while getting value of field: " + field.getName(), e);
             }
+        }
+
+        //user provided extra args, split on whitespace while keeping "quoted values" together
+        if (!StringUtils.isBlank(additionalServerArgs)) {
+            var matcher = java.util.regex.Pattern.compile("[^\\s\"]*\"[^\"]*\"[^\\s\"]*|\\S+").matcher(additionalServerArgs);
+            while (matcher.find()) extraArgs.add(matcher.group());
         }
 
         List<String> finalCommand = new ArrayList<>();
