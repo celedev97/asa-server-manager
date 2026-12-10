@@ -61,3 +61,4 @@ jobs:
     uses: celedev97/asa-server-manager/.github/workflows/release.yml@master
     with:
       version: ${{ github.ref_name }}
+    secrets: inherit

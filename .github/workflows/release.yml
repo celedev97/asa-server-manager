@@ -49,3 +49,23 @@ jobs:
           artifacts: "innosetup/Output/*.exe"
           prerelease: true
           generateReleaseNotes: true
+
+      # posts the release notes in the #changelog channel of the Discord server (skipped if the secret is missing)
+      - name: Announce the release on Discord
+        shell: bash
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK" ]; then
+            echo "::warning::DISCORD_CHANGELOG_WEBHOOK secret not set, skipping the Discord announcement"
+            exit 0
+          fi
+          url="https://github.com/$GITHUB_REPOSITORY/releases/tag/$VERSION"
+          notes=$(gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" --json body --jq .body | head -c 3800)
+          jq -n --arg v "$VERSION" --arg u "$url" --arg n "$notes" '{
+            username: "GitHub Releases",
+            embeds: [{ title: ("ASA Server Manager " + $v), url: $u, description: $n, color: 3066993 }]
+          }' > discord_payload.json
+          curl -fsS -H "Content-Type: application/json" -d @discord_payload.json "$DISCORD_WEBHOOK"
