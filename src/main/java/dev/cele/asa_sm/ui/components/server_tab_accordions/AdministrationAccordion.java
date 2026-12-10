@@ -200,10 +200,13 @@ public class AdministrationAccordion extends AccordionPanel {
     private SettingsForm extinctionEvent(Supplier<ServerSettings> s) {
         var form = new SettingsForm("wrap 2, fillx, insets 0", "[left][grow,fill]");
 
-        //the original form never wrote the slider value back, only the checkbox does
+        //interval in days; written only while the event is enabled (0 means disabled)
         var intervalSlider = slider(form, 1, 1000, 1,
                 () -> s.get().getExtinctionEventTimeInterval() == 0 ? 1 : s.get().getExtinctionEventTimeInterval() / SECONDS_TO_DAYS,
-                null);
+                number -> {
+                    if (s.get().getExtinctionEventTimeInterval() != 0L)
+                        s.get().setExtinctionEventTimeInterval(number.longValue() * SECONDS_TO_DAYS);
+                });
         form.checkbox("Enable Extinction Event",
                 () -> s.get().getExtinctionEventTimeInterval() != 0L,
                 selected -> s.get().setExtinctionEventTimeInterval(
@@ -359,11 +362,15 @@ public class AdministrationAccordion extends AccordionPanel {
         form.checkbox("Structure Stasis Grid", configDto::getUseStructureStasisGrid, configDto::setUseStructureStasisGrid, "cell 1 7");
 
         // auto force respawn, full width
+        //interval in hours; written only while the auto respawn is enabled (0 means disabled)
         var respawnSlider = slider(form, 1, 720, 1,
                 () -> s.get().getServerAutoForceRespawnWildDinosInterval() == 0f
                         ? 24
-                        : s.get().getServerAutoForceRespawnWildDinosInterval() / SECONDS_TO_DAYS,
-                number -> s.get().setServerAutoForceRespawnWildDinosInterval(number.floatValue() * SECONDS_TO_HOURS));
+                        : s.get().getServerAutoForceRespawnWildDinosInterval() / SECONDS_TO_HOURS,
+                number -> {
+                    if (s.get().getServerAutoForceRespawnWildDinosInterval() != 0f)
+                        s.get().setServerAutoForceRespawnWildDinosInterval(number.floatValue() * SECONDS_TO_HOURS);
+                });
         form.checkbox("Enable Auto Force Respawn Dinos",
                 () -> s.get().getServerAutoForceRespawnWildDinosInterval() != 0L,
                 selected -> s.get().setServerAutoForceRespawnWildDinosInterval(
