@@ -24,12 +24,12 @@ jobs:
           path: target
 
       - name: Modify innosetup version number
-        uses: mingjun97/file-regex-replace@v1
-        with:
-          regex: '#define MyAppVersion "[^"]+"'
-          replacement: '#define MyAppVersion "${{ inputs.version }}"'
-          include: '.*.iss'
-          path: 'innosetup'
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          sed -i -E "s/#define MyAppVersion \"[^\"]+\"/#define MyAppVersion \"${VERSION}\"/" innosetup/*.iss
+          grep -q "#define MyAppVersion \"${VERSION}\"" innosetup/script.iss
 
       - name: Print innosetup for debugging
         run: |
