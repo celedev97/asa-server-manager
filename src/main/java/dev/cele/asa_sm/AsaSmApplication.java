@@ -54,16 +54,15 @@ public class AsaSmApplication implements CommandLineRunner {
         settingsService.loadTheme();
 
         new Thread(() -> {
-            updateService.checkForUpdates();
-        }).start();
-
-        new Thread(() -> {
             steamCMDService.checkSteamCMD();
         }).start();
 
 
         var frame = new MainFrame();
         frame.setVisible(true);
+
+        //look for a new release in background, once the main window is shown
+        updateService.checkForUpdates(frame);
         frame.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosed(WindowEvent e)

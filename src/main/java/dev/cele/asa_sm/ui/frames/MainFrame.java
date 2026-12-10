@@ -225,6 +225,11 @@ public class MainFrame extends JFrame {
         var helpMenu = new JMenu("Help");
         helpMenu.setMnemonic('H');
 
+        var checkUpdatesMenuItem = new JMenuItem("Check for Updates...");
+        checkUpdatesMenuItem.setMnemonic('U');
+        checkUpdatesMenuItem.addActionListener(e -> updateService.checkForUpdatesManual(this));
+        helpMenu.add(checkUpdatesMenuItem);
+
         var aboutMenuItem = new JMenuItem("About");
         aboutMenuItem.setMnemonic('A');
         aboutMenuItem.addActionListener(e -> {
@@ -250,7 +255,7 @@ public class MainFrame extends JFrame {
         statusLabel.setVerticalAlignment(SwingConstants.CENTER);
         statusBar.add(statusLabel, BorderLayout.WEST);
 
-        var versionLabel = new JLabel("v" + updateService.getCurrentVersion().replaceFirst("^v", ""));
+        var versionLabel = new JLabel(UpdateService.displayVersion(updateService.getCurrentVersion()));
         versionLabel.setVerticalAlignment(SwingConstants.CENTER);
         statusBar.add(versionLabel, BorderLayout.EAST);
         var isDev = Arrays.asList(environment.getActiveProfiles()).contains("dev");

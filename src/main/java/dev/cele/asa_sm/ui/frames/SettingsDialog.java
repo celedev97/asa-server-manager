@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.cele.asa_sm.Const;
 import dev.cele.asa_sm.config.SpringApplicationContext;
 import dev.cele.asa_sm.services.SettingsService;
+import dev.cele.asa_sm.services.UpdateService;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.SneakyThrows;
@@ -20,6 +21,8 @@ public class SettingsDialog extends JDialog {
     private final JButton buttonCancel = new JButton("Cancel");
     private final JComboBox<Theme> themeComboBox = new JComboBox<>();
     private final JButton buttonApply = new JButton("Apply");
+    private final JCheckBox autoUpdateCheckBox = new JCheckBox("Automatically notify me of available updates");
+    private final JButton checkUpdatesButton = new JButton("Check now");
     private final JPanel contentPane = buildContent();
 
     private final SettingsService settingsService = SpringApplicationContext.autoWire(SettingsService.class);
@@ -38,6 +41,10 @@ public class SettingsDialog extends JDialog {
             dispose();
         });
         buttonCancel.addActionListener(e -> cancel());
+
+        autoUpdateCheckBox.setSelected(Boolean.TRUE.equals(settingsService.getSettings().getAutoUpdate()));
+        checkUpdatesButton.addActionListener(e ->
+                SpringApplicationContext.autoWire(UpdateService.class).checkForUpdatesManual(this));
 
         //getting themes from classpath in folder dev/cele/asa_sm/ui/themes
 
@@ -114,6 +121,7 @@ public class SettingsDialog extends JDialog {
 
     private void save() {
         settingsService.getSettings().setTheme(((Theme) themeComboBox.getSelectedItem()).getPath());
+        settingsService.getSettings().setAutoUpdate(autoUpdateCheckBox.isSelected());
 
         settingsService.save();
     }
@@ -128,6 +136,13 @@ public class SettingsDialog extends JDialog {
         var themePanel = new JPanel(new MigLayout("insets 0, wrap 2", "[left][grow,fill]", "[]"));
         themePanel.add(new JLabel("Theme"));
         themePanel.add(themeComboBox, "growx");
+
+        var updatesPanel = new JPanel(new MigLayout("insets 0, wrap 2", "[left][grow]", "[]"));
+        updatesPanel.setBorder(BorderFactory.createTitledBorder("Updates"));
+        updatesPanel.add(autoUpdateCheckBox);
+        updatesPanel.add(checkUpdatesButton, "right");
+        themePanel.add(updatesPanel, "span 2, growx, gaptop 10");
+
         content.add(new JScrollPane(themePanel));
 
         var buttons = new JPanel(new MigLayout("insets 0, align right", "[fill][fill][fill]"));

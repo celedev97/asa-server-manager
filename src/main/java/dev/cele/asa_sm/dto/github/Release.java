@@ -13,4 +13,6 @@ public class Release {
     private Date published_at;
     private Asset[] assets;
     private String body;
+    private boolean draft;
+    private boolean prerelease;
 }
