@@ -5,6 +5,7 @@ import dev.cele.asa_sm.dto.ini.IniSection;
 import dev.cele.asa_sm.dto.ini.IniValue;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
+import org.ini4j.Config;
 import org.ini4j.Ini;
 import org.ini4j.Profile;
 import org.springframework.stereotype.Service;
@@ -13,10 +14,9 @@ import java.io.File;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
-
-import static java.util.stream.Collectors.toMap;
 
 @Service
 @Slf4j
@@ -26,9 +26,9 @@ public class IniSerializerService {
     public void readIniFile(Object iniDtoObject, File iniFile) {
 
         //use ini4j to read the ini file
-        Ini ini = new Ini(iniFile);
-        Map<String, Profile.Section> gameUserSettingsMap = ini.entrySet().stream()
-                .collect(toMap(it -> it.getKey(), it -> it.getValue()));
+        Ini ini = newIni();
+        ini.load(iniFile);
+        Map<String, Profile.Section> gameUserSettingsMap = new LinkedHashMap<>(ini);
 
         //read recognized sections from dto
         var iniDtoClass = iniDtoObject.getClass();
@@ -87,10 +87,8 @@ public class IniSerializerService {
                 }
             }
 
-            //read extra fields from the section
-            var extraFieldsFromIni = sectionIniContent.entrySet().stream()
-                    .filter(it -> !readFields.contains(it.getKey()))
-                    .collect(Collectors.toMap(it -> it.getKey(), it -> it.getValue()));
+            //read extra fields from the section, keeping duplicated keys (multiple values) and their order
+            var extraFieldsFromIni = readAllValues(sectionIniContent, readFields);
 
             var extraFieldsContainer = Arrays.stream(sectionFieldClass.getDeclaredFields())
                     .filter(field -> field.isAnnotationPresent(IniExtraMap.class))
@@ -101,7 +99,7 @@ public class IniSerializerService {
 
                 var extraFieldsContainerField = extraFieldsContainer.get();
                 extraFieldsContainerField.setAccessible(true);
-                var extraFieldsMap = (Map<String, String>) extraFieldsContainerField.get(sectionFieldObject);
+                var extraFieldsMap = (Map<String, List<String>>) extraFieldsContainerField.get(sectionFieldObject);
                 if(extraFieldsMap == null){
                     extraFieldsMap = extraFieldsFromIni;
                 }else{
@@ -119,12 +117,10 @@ public class IniSerializerService {
                 .filter(field -> field.isAnnotationPresent(IniExtraMap.class))
                 .findFirst();
         if(extraSectionsContainer.isPresent()){
-            Map<String, Map<String, Object>> extraSections = gameUserSettingsMap.entrySet().stream().collect(
-                    toMap(
-                            it -> it.getKey(),
-                            it -> it.getValue().entrySet().stream().collect(toMap(it2 -> it2.getKey(), it2 -> it2.getValue()))
-                    )
-            );
+            Map<String, Map<String, List<String>>> extraSections = new LinkedHashMap<>();
+            for(var unrecognizedSection: gameUserSettingsMap.entrySet()){
+                extraSections.put(unrecognizedSection.getKey(), readAllValues(unrecognizedSection.getValue(), List.of()));
+            }
 
             log.debug("Found extra sections container, injecting remaining sections there");
             var extraSectionsContainerField = extraSectionsContainer.get();
@@ -142,7 +138,7 @@ public class IniSerializerService {
             iniFile.getParentFile().mkdirs();
         }
 
-        Ini ini = new Ini();
+        Ini ini = newIni();
 
         //read recognized sections from dto
         var iniDtoClass = iniDtoObject.getClass();
@@ -197,11 +193,11 @@ public class IniSerializerService {
 
                 var extraFieldsContainerField = extraFieldsContainer.get();
                 extraFieldsContainerField.setAccessible(true);
-                var extraFieldsMap = (Map<String, String>) extraFieldsContainerField.get(sectionFieldObject);
+                var extraFieldsMap = (Map<String, List<String>>) extraFieldsContainerField.get(sectionFieldObject);
                 if(extraFieldsMap != null){
                     for(var extraField: extraFieldsMap.entrySet()){
                         log.debug("Setting field " + extraField.getKey() + " to " + extraField.getValue());
-                        ini.put(sectionName, extraField.getKey(), extraField.getValue());
+                        addAllValues(ini, sectionName, extraField.getKey(), extraField.getValue());
                     }
                 }
             }
@@ -214,13 +210,13 @@ public class IniSerializerService {
         if(extraSectionsContainer.isPresent()){
             var extraSectionsContainerField = extraSectionsContainer.get();
             extraSectionsContainerField.setAccessible(true);
-            var extraSections = (Map<String, Map<String, Object>>) extraSectionsContainerField.get(iniDtoObject);
+            var extraSections = (Map<String, Map<String, List<String>>>) extraSectionsContainerField.get(iniDtoObject);
             if(extraSections != null){
                 for(var extraSection: extraSections.entrySet()){
                     log.debug("Writing extra section " + extraSection.getKey());
                     for(var extraSectionField: extraSection.getValue().entrySet()){
                         log.debug("Setting field " + extraSectionField.getKey() + " to " + extraSectionField.getValue());
-                        ini.put(extraSection.getKey(), extraSectionField.getKey(), extraSectionField.getValue());
+                        addAllValues(ini, extraSection.getKey(), extraSectionField.getKey(), extraSectionField.getValue());
                     }
                 }
             }
@@ -229,6 +225,30 @@ public class IniSerializerService {
         ini.store(iniFile);
     }
 
+    private static Ini newIni() {
+        var config = new Config();
+        config.setMultiOption(true); //Game.ini repeats the same key many times
+        config.setEscape(false); //values contain backslashes/quotes that must be kept verbatim
+        var ini = new Ini();
+        ini.setConfig(config);
+        return ini;
+    }
+
+    private static Map<String, List<String>> readAllValues(Profile.Section section, List<String> skippedKeys) {
+        var result = new LinkedHashMap<String, List<String>>();
+        for (var key : section.keySet()) {
+            if (skippedKeys.contains(key)) continue;
+            var values = section.getAll(key);
+            result.put(key, values == null ? new ArrayList<>() : new ArrayList<>(values));
+        }
+        return result;
+    }
+
+    private static void addAllValues(Ini ini, String sectionName, String key, List<String> values) {
+        if (values == null) return;
+        for (var value : values) {
+            ini.add(sectionName, key, value);
+        }
+    }
+
 }
-
-
