@@ -91,7 +91,7 @@ public class ServerTab extends JPanel {
         //... other accordion groups ...
         if(isDev){
             var rulesAccordion = new RulesAccordion(configDto);
-            scrollPaneContent.add(rulesAccordion.$$$getRootComponent$$$(), globalVerticalGBC);
+            scrollPaneContent.add(rulesAccordion, globalVerticalGBC);
         }
 
         var chatAndNotificationsAccordion = new ChatAndNotificationsAccordion(configDto);
