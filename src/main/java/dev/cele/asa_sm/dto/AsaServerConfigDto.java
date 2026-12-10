@@ -160,6 +160,9 @@ public class AsaServerConfigDto {
     @ExtraCommandLineArgument("NotifyAdminCommandsInChat")
     private Boolean adminLogsToAdminChat = false;
 
+    @ExtraCommandLineArgument("ServerPlatform")
+    private String serverPlatform = "ALL";
+
 
     private String additionalServerArgs = "";
 

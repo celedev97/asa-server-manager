@@ -17,19 +17,17 @@ import java.io.FileInputStream;
 
 @Service
 @Slf4j
+@RequiredArgsConstructor
 public class SettingsService {
-
     private final ModelMapper modelMapper;
     private final ObjectMapper objectMapper;
 
     @Getter
     private final SettingsDto settings = new SettingsDto();
 
-    public SettingsService(ModelMapper modelMapper, ObjectMapper objectMapper) {
-        this.modelMapper = modelMapper;
-        this.objectMapper = objectMapper;
-
-        if(Const.SETTINGS_FILE.toFile().exists()){
+    @PostConstruct
+    public void init(){
+        if(Const.SETTINGS_FILE.toFile().exists()) {
             try {
                 var deserializedSettings = objectMapper.readValue(Const.SETTINGS_FILE.toFile(), SettingsDto.class);
                 modelMapper.map(deserializedSettings, settings);
@@ -37,7 +35,6 @@ public class SettingsService {
                 log.error("Error loading settings", e);
             }
         }
-
     }
 
 
