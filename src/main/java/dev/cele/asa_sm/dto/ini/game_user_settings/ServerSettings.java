@@ -318,21 +318,31 @@ public class ServerSettings {
     @IniValue("bFilterTribeNames")
     private Boolean filterTribeNames = false;
 
-    //Deprecated options
-//    @IniValue("AllowDeprecatedStructures")
-//    private Boolean allowDeprecatedStructures = false;
-//    @IniValue("bAllowFlyerCarryPVE")
-//    private Boolean allowFlyerCarryPVE = false;
-//    @IniValue("bDisableStructureDecayPvE")
-//    private Boolean disableStructureDecayPvE = false;
-//    @IniValue("ForceFlyerExplosives")
-//    private Boolean forceFlyerExplosives = false;
-//    @IniValue("MaxStructuresInRange")
-//    private Integer maxStructuresInRange = 1300;
-//    @IniValue("NewMaxStructuresInRange")
-//    private Integer newMaxStructuresInRange = 6000;
-//    @IniValue("PvEStructureDecayDestructionPeriod")
-//    private Integer pvEStructureDecayDestructionPeriod = 0;
+    //Deprecated options, null so they are written only when set
+    @IniValue("AllowDeprecatedStructures")
+    private Boolean allowDeprecatedStructures = null;
+    @IniValue("bAllowFlyerCarryPVE")
+    private Boolean legacyAllowFlyerCarryPVE = null;
+    @IniValue("bDisableStructureDecayPvE")
+    private Boolean legacyDisableStructureDecayPvE = null;
+    @IniValue("ForceFlyerExplosives")
+    private Boolean forceFlyerExplosives = null;
+    @IniValue("MaxStructuresInRange")
+    private Integer maxStructuresInRange = null;
+    @IniValue("NewMaxStructuresInRange")
+    private Integer newMaxStructuresInRange = null;
+    @IniValue("PvEStructureDecayDestructionPeriod")
+    private Integer pvEStructureDecayDestructionPeriod = null;
+
+    //added for the 1.0 release (wiki audit)
+    @IniValue("AllowCryoFridgeOnSaddle")
+    private Boolean allowCryoFridgeOnSaddle = null;
+    @IniValue("AutoRestartIntervalSeconds")
+    private Double autoRestartIntervalSeconds = null;
+    @IniValue("UseCharacterTracker")
+    private Boolean useCharacterTracker = null;
+    @IniValue("ListenServerTetherDistanceMultiplier")
+    private Double listenServerTetherDistanceMultiplier = null;
 
     //Undocumented options
     @IniValue("AllowedCheatersURL")

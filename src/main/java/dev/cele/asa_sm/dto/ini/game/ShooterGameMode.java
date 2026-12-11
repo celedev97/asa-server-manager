@@ -407,10 +407,10 @@ public class ShooterGameMode {
     private Boolean autoPvETimer = false;
     @IniValue("bAutoPvEUseSystemTime")
     private Boolean autoPvEUseSystemTime = false;
-    @IniValue("PvEStartTimeHour") // TODO verify key (not in the fetched part of the wiki)
-    private Double pveStartTimeHour = 0.0;
-    @IniValue("PvEStopTimeHour") // TODO verify key (not in the fetched part of the wiki)
-    private Double pveStopTimeHour = 0.0;
+    @IniValue("AutoPvEStartTimeSeconds") //0..86400
+    private Double autoPvEStartTimeSeconds = 0.0;
+    @IniValue("AutoPvEStopTimeSeconds") //0..86400
+    private Double autoPvEStopTimeSeconds = 0.0;
 
     //tribes
     @IniValue("MaxNumberOfPlayersInTribe")
@@ -609,6 +609,18 @@ public class ShooterGameMode {
     @IniValue("bGenesisUseStructuresPreventionVolumes") //false
     private Boolean genesisUseStructuresPreventionVolumes = null;
     //endregion
+
+    //added for the 1.0 release (wiki audit)
+    @IniValue("bDisableWirelessCraftingForDinos") //false
+    private Boolean disableWirelessCraftingForDinos = null;
+    @IniValue("bDisableWirelessCraftingForPlayers") //false
+    private Boolean disableWirelessCraftingForPlayers = null;
+    @IniValue("bDisableWirelessCraftingForStructures") //false
+    private Boolean disableWirelessCraftingForStructures = null;
+    @IniValue("OverrideMaxExperiencePointsDino")
+    private Integer overrideMaxExperiencePointsDino = null;
+    @IniValue("OverrideMaxExperiencePointsPlayer")
+    private Integer overrideMaxExperiencePointsPlayer = null;
 
     //extra keys not modeled by this class, a key can have multiple values (e.g. Game.ini ConfigOverrideItemMaxQuantity)
     @IniExtraMap

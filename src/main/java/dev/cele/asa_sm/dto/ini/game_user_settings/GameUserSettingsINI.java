@@ -16,6 +16,7 @@ public class GameUserSettingsINI {
     private ServerSettings ServerSettings = new ServerSettings();
     private SessionSettings SessionSettings = new SessionSettings();
     private MessageOfTheDay MessageOfTheDay = new MessageOfTheDay();
+    private Ragnarok Ragnarok = new Ragnarok();
 
     //sections not modeled by this class, each key can have multiple values
     @IniExtraMap

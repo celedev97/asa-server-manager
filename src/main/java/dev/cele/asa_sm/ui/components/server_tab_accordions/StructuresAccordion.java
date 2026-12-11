@@ -35,6 +35,9 @@ public class StructuresAccordion extends AccordionPanel {
         general.checkbox("Disable Structure Placement Collision", () -> g.get().getDisableStructurePlacementCollision(), v -> g.get().setDisableStructurePlacementCollision(v));
         general.checkbox("Ignore Structure Prevention Volumes", () -> g.get().getIgnoreStructuresPreventionVolumes(), v -> g.get().setIgnoreStructuresPreventionVolumes(v));
         general.checkbox("Disable Wireless Crafting", () -> g.get().getDisableWirelessCrafting(), v -> g.get().setDisableWirelessCrafting(v));
+        general.checkbox("Disable Wireless Crafting (Dinos)", () -> g.get().getDisableWirelessCraftingForDinos(), v -> g.get().setDisableWirelessCraftingForDinos(v));
+        general.checkbox("Disable Wireless Crafting (Players)", () -> g.get().getDisableWirelessCraftingForPlayers(), v -> g.get().setDisableWirelessCraftingForPlayers(v));
+        general.checkbox("Disable Wireless Crafting (Structures)", () -> g.get().getDisableWirelessCraftingForStructures(), v -> g.get().setDisableWirelessCraftingForStructures(v));
         general.checkbox("Ignore PvP Mounted Weaponry Restrictions", () -> s.get().getIgnorePVPMountedWeaponryRestrictions(), v -> s.get().setIgnorePVPMountedWeaponryRestrictions(v));
         root.embed(general);
 

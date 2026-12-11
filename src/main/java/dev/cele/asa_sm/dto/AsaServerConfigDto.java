@@ -273,6 +273,120 @@ public class AsaServerConfigDto {
     private String newYear1UTC = null;
     private String newYear2UTC = null;
 
+    //region options added for the 1.0 release (wiki audit)
+    @ExtraCommandLineArgument("ActiveEvent")
+    private String activeEvent = null;
+    @ExtraCommandLineArgument("CustomNotificationURL")
+    private String customNotificationUrl = null;
+    @ExtraCommandLineArgument("CustomAdminCommandTrackingURL")
+    private String customAdminCommandTrackingUrl = null;
+    @ExtraCommandLineArgument("CustomMerticsURL")
+    private String customMetricsUrl = null;
+    @ExtraCommandLineArgument("ServerIP")
+    private String serverIp = null;
+    @ExtraCommandLineArgument("NitradoQueryPort")
+    private Integer nitradoQueryPort = null;
+    @ExtraCommandLineArgument("DormancyNetMultiplier")
+    private Double dormancyNetMultiplier = null;
+    @ExtraCommandLineArgument("StructureDestructionTag")
+    private String structureDestructionTag = null;
+    @ExtraCommandLineArgument("disableCharacterTracker")
+    private Boolean disableCharacterTracker = false;
+    @ExtraCommandLineArgument("DisableDupeLogDeletes")
+    private Boolean disableDupeLogDeletes = false;
+    @ExtraCommandLineArgument("ForceDupeLog")
+    private Boolean forceDupeLog = false;
+    @ExtraCommandLineArgument("ignoredupeditems")
+    private Boolean ignoreDupedItems = false;
+    @ExtraCommandLineArgument("EnableVictoryCoreDupeCheck")
+    private Boolean enableVictoryCoreDupeCheck = false;
+    @ExtraCommandLineArgument("EnableSteelShield")
+    private Boolean enableSteelShield = false;
+    @ExtraCommandLineArgument("pauseonddos")
+    private Boolean pauseOnDDoS = false;
+    @ExtraCommandLineArgument("BattlEyeServerRecheck")
+    private Boolean battlEyeServerRecheck = false;
+    @ExtraCommandLineArgument("AllowChatSpam")
+    private Boolean allowChatSpam = false;
+    @ExtraCommandLineArgument("EnableOfficialOnlyVersioningCode")
+    private Boolean enableOfficialOnlyVersioningCode = false;
+    @ExtraCommandLineArgument("NoAI")
+    private Boolean noAI = false;
+    @ExtraCommandLineArgument("NoDinosExceptForcedSpawn")
+    private Boolean noDinosExceptForcedSpawn = false;
+    @ExtraCommandLineArgument("NoDinosExceptStreamingSpawn")
+    private Boolean noDinosExceptStreamingSpawn = false;
+    @ExtraCommandLineArgument("NoDinosExceptManualSpawn")
+    private Boolean noDinosExceptManualSpawn = false;
+    @ExtraCommandLineArgument("NoDinosExceptWaterSpawn")
+    private Boolean noDinosExceptWaterSpawn = false;
+    @ExtraCommandLineArgument("UnstasisDinoObstructionCheck")
+    private Boolean unstasisDinoObstructionCheck = false;
+    @ExtraCommandLineArgument("ForceIgnoreSingleplayerSpawnRangeCheck")
+    private Boolean forceIgnoreSingleplayerSpawnRangeCheck = false;
+    @ExtraCommandLineArgument("nofishloot")
+    private Boolean noFishLoot = false;
+    @ExtraCommandLineArgument("ClearOldItems")
+    private Boolean clearOldItems = false;
+    @ExtraCommandLineArgument("NoBiomeWalls")
+    private Boolean noBiomeWalls = false;
+    @ExtraCommandLineArgument("pveallowtribewar")
+    private Boolean pveAllowTribeWar = false;
+    @ExtraCommandLineArgument("pvedisallowtribewar")
+    private Boolean pveDisallowTribeWar = false;
+    @ExtraCommandLineArgument("PVPDisablePenetratingHits")
+    private Boolean pvpDisablePenetratingHits = false;
+    @ExtraCommandLineArgument("vday")
+    private Boolean vday = false;
+    @ExtraCommandLineArgument("noperfthreads")
+    private Boolean noPerfThreads = false;
+    @ExtraCommandLineArgument("forceuseperfthreads")
+    private Boolean forceUsePerfThreads = false;
+    @ExtraCommandLineArgument("onethread")
+    private Boolean oneThread = false;
+    @ExtraCommandLineArgument("norhithread")
+    private Boolean noRhiThread = false;
+    @ExtraCommandLineArgument("lowmemory")
+    private Boolean lowMemory = false;
+    @ExtraCommandLineArgument("nomemorybias")
+    private Boolean noMemoryBias = false;
+    @ExtraCommandLineArgument("nodormancythrottling")
+    private Boolean noDormancyThrottling = false;
+    @ExtraCommandLineArgument("dedihibernation")
+    private Boolean dediHibernation = false;
+    @ExtraCommandLineArgument("PreventHibernation")
+    private Boolean preventHibernation = false;
+    @ExtraCommandLineArgument("forcedisablemeshchecking")
+    private Boolean forceDisableMeshChecking = false;
+    @ExtraCommandLineArgument("nosound")
+    private Boolean noSound = false;
+    @ExtraCommandLineArgument("nomansky")
+    private Boolean noManSky = false;
+    @ExtraCommandLineArgument("vulkan")
+    private Boolean vulkan = false;
+    @ExtraCommandLineArgument("LANPLAY")
+    private Boolean lanPlay = false;
+    @ExtraCommandLineArgument("inlinesaveload")
+    private Boolean inlineSaveLoad = false;
+    @ExtraCommandLineArgument("noninlinesaveload")
+    private Boolean noInlineSaveLoad = false;
+    @ExtraCommandLineArgument("oldsaveformat")
+    private Boolean oldSaveFormat = false;
+    @ExtraCommandLineArgument("usecache")
+    private Boolean useCache = false;
+    @ExtraCommandLineArgument("BackupTransferPlayerDatas")
+    private Boolean backupTransferPlayerDatas = false;
+    @ExtraCommandLineArgument("ReloadedForBackup")
+    private Boolean reloadedForBackup = false;
+    @ExtraCommandLineArgument("PreventTotalConversionSaveDir")
+    private Boolean preventTotalConversionSaveDir = false;
+    @ExtraCommandLineArgument("parseservertojson")
+    private Boolean parseServerToJson = false;
+
+    /** ?MapPlayerLocation=, false hides the player position on the map; null leaves the game default */
+    private Boolean mapPlayerLocation = null;
+    //endregion
+
 
     private String additionalServerArgs = "";
 
@@ -300,6 +414,7 @@ public class AsaServerConfigDto {
         }
 
         if (!StringUtils.isBlank(multiHomeIp)) mainArgs.add("MultiHome=" + multiHomeIp.trim());
+        if (mapPlayerLocation != null) mainArgs.add("MapPlayerLocation=" + mapPlayerLocation);
         if (!StringUtils.isBlank(altSaveDirectoryName)) mainArgs.add("AltSaveDirectoryName=" + altSaveDirectoryName.trim());
         if (eventColorsChanceOverride != null) mainArgs.add("EventColorsChanceOverride=" + eventColorsChanceOverride);
         if (Boolean.TRUE.equals(newYearEvent)) {

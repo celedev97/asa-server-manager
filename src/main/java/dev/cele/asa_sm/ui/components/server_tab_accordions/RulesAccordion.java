@@ -168,9 +168,9 @@ public class RulesAccordion extends AccordionPanel {
         schedule.checkbox("Enable PvE Schedule", () -> g.get().getAutoPvETimer(), v -> g.get().setAutoPvETimer(v), "span 5");
         schedule.checkbox("Use Server Time", () -> g.get().getAutoPvEUseSystemTime(), v -> g.get().setAutoPvEUseSystemTime(v));
         schedule.add(new JLabel("Start Time"));
-        schedule.add(schedule.boundTimeField(() -> g.get().getPveStartTimeHour(), v -> g.get().setPveStartTimeHour(v)));
+        schedule.add(schedule.boundTimeField(() -> num(g.get().getAutoPvEStartTimeSeconds(), 0.0) / 3600.0, v -> g.get().setAutoPvEStartTimeSeconds(v * 3600.0)));
         schedule.add(new JLabel("Stop Time"));
-        schedule.add(schedule.boundTimeField(() -> g.get().getPveStopTimeHour(), v -> g.get().setPveStopTimeHour(v)));
+        schedule.add(schedule.boundTimeField(() -> num(g.get().getAutoPvEStopTimeSeconds(), 0.0) / 3600.0, v -> g.get().setAutoPvEStopTimeSeconds(v * 3600.0)));
         root.section("PvE Schedule", schedule);
         //endregion
 

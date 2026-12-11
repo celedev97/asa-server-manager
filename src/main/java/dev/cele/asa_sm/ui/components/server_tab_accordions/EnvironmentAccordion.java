@@ -70,7 +70,7 @@ public class EnvironmentAccordion extends AccordionPanel {
         var engrams = SettingsForm.grid(2);
         engrams.checkbox("Auto Unlock All Engrams", () -> g.get().getAutoUnlockAllEngrams(), v -> g.get().setAutoUnlockAllEngrams(v));
         engrams.checkbox("Only Allow Specified Engrams", () -> g.get().getOnlyAllowSpecifiedEngrams(), v -> g.get().setOnlyAllowSpecifiedEngrams(v));
-        engrams.note("Engram lists (OverrideNamedEngramEntries, EngramEntryAutoUnlocks...) go in the Custom Game.ini section of the Advanced accordion.");
+        engrams.note("Engram lists (OverrideNamedEngramEntries, EngramEntryAutoUnlocks...) are in the List Options section of the Advanced accordion.");
         root.section("Engrams", engrams);
         //endregion
 
@@ -115,6 +115,19 @@ public class EnvironmentAccordion extends AccordionPanel {
         genesis.slider("Max Hexagons per Character", "", 0, 2000000000, 1,
                 () -> num(s.get().getMaxHexagonsPerCharacter(), 2000000000), v -> s.get().setMaxHexagonsPerCharacter(v.intValue()));
         root.section("Genesis", genesis);
+        //endregion
+
+        //region Ragnarok
+        Supplier<dev.cele.asa_sm.dto.ini.game_user_settings.Ragnarok> r = () -> configDto.getGameUserSettingsINI().getRagnarok();
+        var ragnarok = SettingsForm.labeled();
+        var ragnarokFlags = SettingsForm.grid(2);
+        ragnarokFlags.checkbox("Enable Volcano", () -> bool(r.get().getEnableVolcano(), true), v -> r.get().setEnableVolcano(v));
+        ragnarokFlags.checkbox("Allow Multiple Tamed Unicorns", () -> bool(r.get().getAllowMultipleTamedUnicorns(), false), v -> r.get().setAllowMultipleTamedUnicorns(v));
+        ragnarok.embed(ragnarokFlags);
+        ragnarok.optionalNumber("Unicorn Spawn Interval (hours)", true, "24", () -> r.get().getUnicornSpawnInterval(), v -> r.get().setUnicornSpawnInterval(v == null ? null : v.intValue()));
+        ragnarok.optionalNumber("Volcano Intensity (lower = stronger)", false, "1.0", () -> r.get().getVolcanoIntensity(), v -> r.get().setVolcanoIntensity(v == null ? null : v.doubleValue()));
+        ragnarok.optionalNumber("Volcano Interval (seconds, 0 = random)", true, "0", () -> r.get().getVolcanoInterval(), v -> r.get().setVolcanoInterval(v == null ? null : v.intValue()));
+        root.section("Ragnarok", ragnarok);
         //endregion
 
         setContent(root);
