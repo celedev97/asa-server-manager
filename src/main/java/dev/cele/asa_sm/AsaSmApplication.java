@@ -40,6 +40,11 @@ public class AsaSmApplication implements CommandLineRunner {
     private final SpringApplicationContext springApplicationContext;
 
     public static void main(String[] args) {
+        //the log file goes in the app folder too, not in the folder the app was started from
+        if (System.getProperty("logging.file.name") == null) {
+            System.setProperty("logging.file.name", Const.DATA_DIR.resolve("logs").resolve("asa_sm.log.txt").toString());
+        }
+
         new SpringApplicationBuilder(AsaSmApplication.class)
                 .web(WebApplicationType.NONE)
                 .headless(false)

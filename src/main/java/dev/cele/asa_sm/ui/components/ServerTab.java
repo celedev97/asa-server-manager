@@ -345,7 +345,7 @@ public class ServerTab extends JPanel {
 
     public void save() {
         //save the configDto to a json file
-        Path configFile = Path.of("data" + File.separator + "profiles" + File.separator + configDto.getGuid() + ".json");
+        Path configFile = Const.PROFILES_DIR.resolve(configDto.getGuid() + ".json");
         try {
             objectMapper.writerWithDefaultPrettyPrinter().writeValue(configFile.toFile(), configDto);
             log.info("Saved configDto to " + configFile + " file");

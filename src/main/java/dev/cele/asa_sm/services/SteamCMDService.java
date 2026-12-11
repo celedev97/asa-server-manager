@@ -26,7 +26,7 @@ public class SteamCMDService {
     private final CommandRunnerService commandRunnerService;
 
     private final String WINDOWS_URL = "https://steamcdn-a.akamaihd.net/client/installer/steamcmd.zip";
-    private final Path STEAM_CMD_WIN_FOLDER = Path.of("steamcmd");
+    private final Path STEAM_CMD_WIN_FOLDER = Const.STEAM_CMD_DIR;
     private final File STEAM_CMD_WIN_EXE_FILE = STEAM_CMD_WIN_FOLDER.resolve("steamcmd.exe").toFile();
 
 

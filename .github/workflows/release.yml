@@ -26,6 +26,18 @@ jobs:
           name: asa_sm_jar
           path: target
 
+      # JDK 21 provides jpackage/jlink, and the Java runtime bundled in the installer
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Build the app image (exe + Java runtime)
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: bash .github/scripts/package-app.sh "$VERSION"
+
       - name: Modify innosetup version number
         shell: bash
         env:

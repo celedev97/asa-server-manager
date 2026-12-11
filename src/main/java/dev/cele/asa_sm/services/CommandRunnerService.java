@@ -1,5 +1,7 @@
 package dev.cele.asa_sm.services;
 
+import dev.cele.asa_sm.Const;
+
 import dev.cele.asa_sm.dto.ProcessOutputDto;
 import dev.cele.asa_sm.SimpleLogger;
 import org.slf4j.LoggerFactory;
@@ -33,7 +35,10 @@ public class CommandRunnerService {
 
         ProcessOutputDto output = new ProcessOutputDto();
 
-        ProcessBuilder pb = new ProcessBuilder().command(commandAndArgs);
+        // run the commands in the app folder (data, servers, steamcmd), whatever folder the app was started from
+        ProcessBuilder pb = new ProcessBuilder()
+                .command(commandAndArgs)
+                .directory(Const.APP_DIR.toFile());
         Process p = null;
 
         try {
