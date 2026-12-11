@@ -117,7 +117,7 @@ public class AdministrationAccordion extends AccordionPanel {
         var form = new SettingsForm("wrap 3, fillx, insets 0", "[left][grow,fill][]");
 
         form.add(new JLabel("Map Name or Mod Map Path:"));
-        form.add(form.bindText(new AutoCompleteField(), configDto::getMap, configDto::setMap), "span 2, growx");
+        form.add(form.bindText(new AutoCompleteField(false, java.util.Arrays.stream(dev.cele.asa_sm.enums.MapsEnum.values()).map(dev.cele.asa_sm.enums.MapsEnum::getMapName).toList()), configDto::getMap, configDto::setMap), "span 2, growx");
 
         form.add(new JLabel("Mod IDs:"));
         var write = form.binding(configDto::setModIds);
@@ -240,7 +240,7 @@ public class AdministrationAccordion extends AccordionPanel {
 
         urlRow(form, "Use Ban List URL", "http://arkdedicated.com/banlist.txt",
                 () -> s.get().getBanListURL(), url -> s.get().setBanListURL(url));
-        urlRow(form, "Use Dynamic Config URL", "http://arkdedicated.com/DynamicConfig.json",
+        urlRow(form, "Use Dynamic Config URL", "http://arkdedicated.com/DynamicConfig.ini",
                 () -> s.get().getCustomDynamicConfigUrl(), url -> s.get().setCustomDynamicConfigUrl(url));
         urlRow(form, "Use Custom Live Tuning URL", "http://arkdedicated.com/DefaultOverloads.json",
                 () -> s.get().getCustomLiveTuningUrl(), url -> s.get().setCustomLiveTuningUrl(url));

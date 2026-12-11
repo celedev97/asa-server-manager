@@ -14,6 +14,10 @@ public enum MapsEnum {
     RAGNAROK("Ragnarok_WP"),
     ASTRAEOS("Astraeos_WP"),
     LOST_COLONY("LostColony_WP"),
+    VALGUERO("Valguero_WP"),
+    GENESIS("Genesis_WP"),
+    /** needs the Club ARK mod (1005639) */
+    CLUB_ARK("BobsMissions_WP"),
     ;
 
     private final String mapName;
