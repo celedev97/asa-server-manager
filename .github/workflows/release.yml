@@ -70,7 +70,6 @@ jobs:
           name: ${{ inputs.version }}
           tag: ${{ inputs.version }}
           artifacts: "innosetup/Output/*.exe"
-          prerelease: true
           bodyFile: release_notes.md
 
       # posts the list of commits in the #changelog channel of the Discord server (skipped if the secret is missing)
