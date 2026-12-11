@@ -99,3 +99,6 @@ fabric.properties
 /servers
 /steamcmd
 /data
+
+# local secrets
+/.env
