@@ -14,10 +14,11 @@ import java.util.Map;
 @Getter @Setter
 public class ServerSettings {
     //General
+    //obsolete on ASA (mods are passed with -mods / -TotalConversionMod), only read when importing a server
     @IniValue("ActiveMods")
-    private String activeMods = "";
+    private String activeMods = null;
     @IniValue("ActiveMapMod")
-    private String activeMapMod = "";
+    private String activeMapMod = null;
     @IniValue("ActiveTotalConversion")
     private String activeTotalConversion = null;
     @IniValue("AdminLogging")
@@ -373,6 +374,96 @@ public class ServerSettings {
 
     @IniValue("UseCorpseLifeSpanMultiplier") // TODO verify key (not in the fetched part of the wiki)
     private Double useCorpseLifeSpanMultiplier = 1.0;
+
+
+    //region ASA options (null = not written, the game uses its default shown in the comment)
+    @IniValue("AdminListURL")
+    private String adminListURL = null;
+    @IniValue("DestroyTamesOverTheSoftTameLimit") //false
+    private Boolean destroyTamesOverTheSoftTameLimit = null;
+    @IniValue("MaxTamedDinos_SoftTameLimit") //5000
+    private Integer maxTamedDinosSoftTameLimit = null;
+    @IniValue("MaxTamedDinos_SoftTameLimit_CountdownForDeletionDuration") //604800 seconds
+    private Integer maxTamedDinosSoftTameLimitCountdownForDeletionDuration = null;
+    @IniValue("DisableBurrowDecayTimers") //false
+    private Boolean disableBurrowDecayTimers = null;
+    @IniValue("ForceGachaUnhappyInCaves") //true
+    private Boolean forceGachaUnhappyInCaves = null;
+    @IniValue("MaxTrainCars") //8
+    private Integer maxTrainCars = null;
+    @IniValue("MaxCosmoWeaponAmmo") //-1
+    private Integer maxCosmoWeaponAmmo = null;
+    @IniValue("CosmoWeaponAmmoReloadAmount") //1
+    private Integer cosmoWeaponAmmoReloadAmount = null;
+    @IniValue("ArmadoggoDeathCooldown") //3600 seconds
+    private Integer armadoggoDeathCooldown = null;
+    @IniValue("WorldBossKingKaijuSpawnTime") //19:00:00 UTC
+    private String worldBossKingKaijuSpawnTime = null;
+    @IniValue("YoungIceFoxDeathCooldown") //3600 seconds
+    private Integer youngIceFoxDeathCooldown = null;
+    @IniValue("UseAstraeosTraversalBuff") //true
+    private Boolean useAstraeosTraversalBuff = null;
+    @IniValue("ImplantSuicideCD") //28800 seconds
+    private Integer implantSuicideCD = null;
+    @IniValue("IgnorePVPMountedWeaponryRestrictions") //false
+    private Boolean ignorePVPMountedWeaponryRestrictions = null;
+    @IniValue("DisableCryopodEnemyCheck") //false
+    private Boolean disableCryopodEnemyCheck = null;
+    @IniValue("DisableCryopodFridgeRequirement") //false
+    private Boolean disableCryopodFridgeRequirement = null;
+    @IniValue("CosmeticWhitelistOverride")
+    private String cosmeticWhitelistOverride = null;
+
+    //Tek Bunker
+    @IniValue("LimitBunkersPerTribe") //true
+    private Boolean limitBunkersPerTribe = null;
+    @IniValue("LimitBunkersPerTribeNum") //3
+    private Integer limitBunkersPerTribeNum = null;
+    @IniValue("AllowBunkersInPreventionZones") //false
+    private Boolean allowBunkersInPreventionZones = null;
+    @IniValue("AllowRidingDinosInsideBunkers") //true
+    private Boolean allowRidingDinosInsideBunkers = null;
+    @IniValue("AllowBunkerModulesAboveGround") //false
+    private Boolean allowBunkerModulesAboveGround = null;
+    @IniValue("AllowDinoAIInsideBunkers") //true
+    private Boolean allowDinoAIInsideBunkers = null;
+    @IniValue("AllowBunkerModulesInPreventionZones") //false
+    private Boolean allowBunkerModulesInPreventionZones = null;
+    @IniValue("MinDistanceBetweenBunkers") //3000
+    private Double minDistanceBetweenBunkers = null;
+    @IniValue("EnemyAccessBunkerHPThreshold") //0.25
+    private Double enemyAccessBunkerHPThreshold = null;
+    @IniValue("BunkerUnderHPThresholdDmgMultiplier") //0.05
+    private Double bunkerUnderHPThresholdDmgMultiplier = null;
+
+    //CryoHospital
+    @IniValue("CryoHospitalHoursToRegenHP") //1
+    private Double cryoHospitalHoursToRegenHP = null;
+    @IniValue("CryoHospitalHoursToRegenFood") //24
+    private Double cryoHospitalHoursToRegenFood = null;
+    @IniValue("CryoHospitalHoursToDrainTorpor") //1
+    private Double cryoHospitalHoursToDrainTorpor = null;
+    @IniValue("CryoHospitalMatingCooldownReduction") //2
+    private Double cryoHospitalMatingCooldownReduction = null;
+
+    //Bloodforge
+    @IniValue("BloodforgeReinforceExtraDurability") //0.3
+    private Double bloodforgeReinforceExtraDurability = null;
+    @IniValue("BloodforgeReinforceResourceCostMultiplier") //3
+    private Double bloodforgeReinforceResourceCostMultiplier = null;
+    @IniValue("BloodforgeReinforceSpeedMultiplier") //0.1
+    private Double bloodforgeReinforceSpeedMultiplier = null;
+
+    //Outposts
+    @IniValue("MaxActiveOutposts")
+    private Integer maxActiveOutposts = null;
+    @IniValue("MaxActiveResourceCaches")
+    private Integer maxActiveResourceCaches = null;
+    @IniValue("MaxActiveCityOutposts")
+    private Integer maxActiveCityOutposts = null;
+    @IniValue("OutpostSigilRewardMultiplier") //1
+    private Double outpostSigilRewardMultiplier = null;
+    //endregion
 
     //extra keys not modeled by this class, a key can have multiple values (e.g. Game.ini ConfigOverrideItemMaxQuantity)
     @IniExtraMap

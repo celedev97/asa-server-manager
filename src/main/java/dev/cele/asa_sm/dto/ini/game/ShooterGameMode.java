@@ -456,6 +456,160 @@ public class ShooterGameMode {
 
     //endregion
 
+
+    //region options added from the wiki (null = not written, the game uses the default in the comment)
+    //dinos, breeding and taming
+    @IniValue("bAllowUnclaimDinos") //true
+    private Boolean allowUnclaimDinos = null;
+    @IniValue("bAllowFlyerSpeedLeveling") //false, on ASA also needs bAllowSpeedLeveling
+    private Boolean allowFlyerSpeedLeveling = null;
+    @IniValue("bAllowSpeedLeveling") //false
+    private Boolean allowSpeedLeveling = null;
+    @IniValue("bDisableDinoBreeding") //false
+    private Boolean disableDinoBreeding = null;
+    @IniValue("bDisableDinoRiding") //false
+    private Boolean disableDinoRiding = null;
+    @IniValue("bDisableDinoTaming") //false
+    private Boolean disableDinoTaming = null;
+    @IniValue("bUseDinoLevelUpAnimations") //true
+    private Boolean useDinoLevelUpAnimations = null;
+    @IniValue("bUseTameLimitForStructuresOnly") //false
+    private Boolean useTameLimitForStructuresOnly = null;
+    @IniValue("bFlyerPlatformAllowUnalignedDinoBasing") //false
+    private Boolean flyerPlatformAllowUnalignedDinoBasing = null;
+    @IniValue("bPassiveDefensesDamageRiderlessDinos") //false
+    private Boolean passiveDefensesDamageRiderlessDinos = null;
+    @IniValue("BabyCuddleGracePeriodMultiplier") //1.0
+    private Double babyCuddleGracePeriodMultiplier = null;
+    @IniValue("BabyCuddleIntervalMultiplier") //1.0
+    private Double babyCuddleIntervalMultiplier = null;
+    @IniValue("BabyCuddleLoseImprintQualitySpeedMultiplier") //1.0
+    private Double babyCuddleLoseImprintQualitySpeedMultiplier = null;
+    @IniValue("BabyFoodConsumptionSpeedMultiplier") //1.0
+    private Double babyFoodConsumptionSpeedMultiplier = null;
+    @IniValue("BabyImprintAmountMultiplier") //1.0
+    private Double babyImprintAmountMultiplier = null;
+    @IniValue("BabyImprintingStatScaleMultiplier") //1.0
+    private Double babyImprintingStatScaleMultiplier = null;
+    @IniValue("BabyMatureSpeedMultiplier") //1.0
+    private Double babyMatureSpeedMultiplier = null;
+    @IniValue("EggHatchSpeedMultiplier") //1.0
+    private Double eggHatchSpeedMultiplier = null;
+    @IniValue("LayEggIntervalMultiplier") //1.0
+    private Double layEggIntervalMultiplier = null;
+    @IniValue("MatingIntervalMultiplier") //1.0
+    private Double matingIntervalMultiplier = null;
+    @IniValue("MatingSpeedMultiplier") //1.0
+    private Double matingSpeedMultiplier = null;
+    @IniValue("PassiveTameIntervalMultiplier") //1.0
+    private Double passiveTameIntervalMultiplier = null;
+    @IniValue("PoopIntervalMultiplier") //1.0
+    private Double poopIntervalMultiplier = null;
+    @IniValue("HairGrowthSpeedMultiplier") //1.0
+    private Double hairGrowthSpeedMultiplier = null;
+    @IniValue("DinoHarvestingDamageMultiplier") //3.2
+    private Double dinoHarvestingDamageMultiplier = null;
+    @IniValue("DinoTurretDamageMultiplier") //1.0
+    private Double dinoTurretDamageMultiplier = null;
+    @IniValue("TamedDinoCharacterFoodDrainMultiplier") //1.0
+    private Double tamedDinoCharacterFoodDrainMultiplier = null;
+    @IniValue("TamedDinoTorporDrainMultiplier") //1.0
+    private Double tamedDinoTorporDrainMultiplier = null;
+    @IniValue("WildDinoCharacterFoodDrainMultiplier") //1.0
+    private Double wildDinoCharacterFoodDrainMultiplier = null;
+    @IniValue("WildDinoTorporDrainMultiplier") //1.0
+    private Double wildDinoTorporDrainMultiplier = null;
+    //environment, XP and items
+    @IniValue("BaseTemperatureMultiplier") //1.0
+    private Double baseTemperatureMultiplier = null;
+    @IniValue("CropDecaySpeedMultiplier") //1.0
+    private Double cropDecaySpeedMultiplier = null;
+    @IniValue("CropGrowthSpeedMultiplier") //1.0
+    private Double cropGrowthSpeedMultiplier = null;
+    @IniValue("GlobalCorpseDecompositionTimeMultiplier") //1.0
+    private Double globalCorpseDecompositionTimeMultiplier = null;
+    @IniValue("GlobalItemDecompositionTimeMultiplier") //1.0
+    private Double globalItemDecompositionTimeMultiplier = null;
+    @IniValue("GlobalSpoilingTimeMultiplier") //1.0
+    private Double globalSpoilingTimeMultiplier = null;
+    @IniValue("ResourceNoReplenishRadiusPlayers") //1.0
+    private Double resourceNoReplenishRadiusPlayers = null;
+    @IniValue("ResourceNoReplenishRadiusStructures") //1.0
+    private Double resourceNoReplenishRadiusStructures = null;
+    @IniValue("GenericXPMultiplier") //1.0
+    private Double genericXPMultiplier = null;
+    @IniValue("CraftXPMultiplier") //1.0
+    private Double craftXPMultiplier = null;
+    @IniValue("HarvestXPMultiplier") //1.0
+    private Double harvestXPMultiplier = null;
+    @IniValue("KillXPMultiplier") //1.0
+    private Double killXPMultiplier = null;
+    @IniValue("SpecialXPMultiplier") //1.0
+    private Double specialXPMultiplier = null;
+    @IniValue("bDisablePhotoMode") //false
+    private Boolean disablePhotoMode = null;
+    @IniValue("PhotoModeRangeLimit") //3000
+    private Double photoModeRangeLimit = null;
+    @IniValue("bAutoUnlockAllEngrams") //false
+    private Boolean autoUnlockAllEngrams = null;
+    @IniValue("bOnlyAllowSpecifiedEngrams") //false
+    private Boolean onlyAllowSpecifiedEngrams = null;
+    @IniValue("MaxTribeLogs") //400
+    private Integer maxTribeLogs = null;
+    //structures
+    @IniValue("bDisableStructurePlacementCollision") //false
+    private Boolean disableStructurePlacementCollision = null;
+    @IniValue("bIgnoreStructuresPreventionVolumes") //false
+    private Boolean ignoreStructuresPreventionVolumes = null;
+    @IniValue("bLimitTurretsInRange") //true
+    private Boolean limitTurretsInRange = null;
+    @IniValue("bHardLimitTurretsInRange") //false
+    private Boolean hardLimitTurretsInRange = null;
+    @IniValue("LimitTurretsNum") //100
+    private Integer limitTurretsNum = null;
+    @IniValue("LimitTurretsRange") //10000
+    private Double limitTurretsRange = null;
+    @IniValue("LimitGeneratorsNum") //3
+    private Integer limitGeneratorsNum = null;
+    @IniValue("LimitGeneratorsRange") //15000
+    private Double limitGeneratorsRange = null;
+    @IniValue("FastDecayInterval") //43200 seconds
+    private Integer fastDecayInterval = null;
+    @IniValue("StructureDamageRepairCooldown") //180 seconds
+    private Integer structureDamageRepairCooldown = null;
+    @IniValue("PvPZoneStructureDamageMultiplier") //6.0
+    private Double pvpZoneStructureDamageMultiplier = null;
+    @IniValue("TribeTowerBonusMultiplier") //2.0
+    private Double tribeTowerBonusMultiplier = null;
+    @IniValue("bDisableWirelessCrafting") //false
+    private Boolean disableWirelessCrafting = null;
+    @IniValue("WirelessCraftingRangeOverride") //3000
+    private Double wirelessCraftingRangeOverride = null;
+    //Genesis
+    @IniValue("AdjustableMutagenSpawnDelayMultiplier") //1.0
+    private Double adjustableMutagenSpawnDelayMultiplier = null;
+    @IniValue("BaseHexagonRewardMultiplier") //1.0
+    private Double baseHexagonRewardMultiplier = null;
+    @IniValue("HexagonCostMultiplier") //1.0
+    private Double hexagonCostMultiplier = null;
+    @IniValue("bDisableHexagonStore") //false
+    private Boolean disableHexagonStore = null;
+    @IniValue("bHexStoreAllowOnlyEngramTradeOption") //false
+    private Boolean hexStoreAllowOnlyEngramTradeOption = null;
+    @IniValue("bDisableDefaultMapItemSets") //false
+    private Boolean disableDefaultMapItemSets = null;
+    @IniValue("bDisableGenesisMissions") //false
+    private Boolean disableGenesisMissions = null;
+    @IniValue("bDisableWorldBuffs") //false
+    private Boolean disableWorldBuffs = null;
+    @IniValue("bEnableWorldBuffScaling") //false
+    private Boolean enableWorldBuffScaling = null;
+    @IniValue("WorldBuffScalingEfficacy") //1.0
+    private Double worldBuffScalingEfficacy = null;
+    @IniValue("bGenesisUseStructuresPreventionVolumes") //false
+    private Boolean genesisUseStructuresPreventionVolumes = null;
+    //endregion
+
     //extra keys not modeled by this class, a key can have multiple values (e.g. Game.ini ConfigOverrideItemMaxQuantity)
     @IniExtraMap
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)

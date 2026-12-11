@@ -383,8 +383,8 @@ public class AdministrationAccordion extends AccordionPanel {
         var form = new SettingsForm("wrap 3, fillx, insets 0", "[left][grow,fill][left]");
 
         form.add(new JLabel("Alternate Directory Save Name"));
-        //not bound in the original form
-        form.add(new JTextField(), "growx");
+        form.add(form.boundTextField(configDto::getAltSaveDirectoryName,
+                text -> configDto.setAltSaveDirectoryName(StringUtils.isBlank(text) ? null : text.trim())), "growx");
         form.add(new JLabel("(Optional)"));
 
         form.add(new JLabel("NOTE: Alternate Directory is usually used for advanced cluster setup, don't use it unless you know what you're doing"), "span 3");

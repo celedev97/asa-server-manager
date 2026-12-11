@@ -63,6 +63,18 @@ public class SettingsForm extends JPanel {
 
     // endregion
 
+    // region value helpers, for ini values that are null when not written
+
+    public static double num(Number value, double defaultValue) {
+        return value == null ? defaultValue : value.doubleValue();
+    }
+
+    public static boolean bool(Boolean value, boolean defaultValue) {
+        return value == null ? defaultValue : value;
+    }
+
+    // endregion
+
     // region loading
 
     /** Reads every field again from its getter. */
@@ -224,6 +236,41 @@ public class SettingsForm extends JPanel {
     /** A HH:mm field with its label, see {@link #boundTimeField(Supplier, Consumer)}. */
     public TimeField time(String label, Supplier<Double> getter, Consumer<Double> setter) {
         return addLabeled(label, boundTimeField(getter, setter));
+    }
+
+    /**
+     * A text field for a number that may be missing: an empty field writes null (the key is not written to the ini).
+     * {@code hint} is shown while the field is empty, usually the game default.
+     */
+    public JTextField optionalNumber(String label, boolean integer, String hint,
+                                     Supplier<? extends Number> getter, Consumer<Number> setter) {
+        var field = new JTextField();
+        field.putClientProperty("JTextField.placeholderText", hint);
+        onReload(() -> {
+            var value = getter.get();
+            field.setText(value == null ? "" : integer ? String.valueOf(value.longValue()) : value.toString());
+        });
+        Consumer<Number> write = binding(setter);
+        field.getDocument().addDocumentListener(new SimpleDocumentListener(text -> {
+            var trimmed = text.trim();
+            if (trimmed.isEmpty()) {
+                write.accept(null);
+                return;
+            }
+            try {
+                write.accept(integer ? Integer.valueOf(trimmed) : Double.valueOf(trimmed));
+            } catch (NumberFormatException ignored) {
+                //keep the last valid value while the user is typing
+            }
+        }));
+        return addLabeled(label, field);
+    }
+
+    /** A text field where an empty value writes null; {@code hint} is shown while the field is empty. */
+    public JTextField optionalText(String label, String hint, Supplier<String> getter, Consumer<String> setter) {
+        var field = boundTextField(getter, text -> setter.accept(text == null || text.isBlank() ? null : text.trim()));
+        field.putClientProperty("JTextField.placeholderText", hint);
+        return addLabeled(label, field);
     }
 
     /** A free text line spanning the whole row (notes, warnings...). */

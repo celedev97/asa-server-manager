@@ -88,21 +88,14 @@ public class ServerTab extends JPanel {
         scrollPaneContent.add(administrationAccordion, globalVerticalGBC);
 
         //... other accordion groups ...
-        if(isDev){
-            var rulesAccordion = new RulesAccordion(configDto);
-            scrollPaneContent.add(rulesAccordion, globalVerticalGBC);
-        }
-
-        var chatAndNotificationsAccordion = new ChatAndNotificationsAccordion(configDto);
-        scrollPaneContent.add(chatAndNotificationsAccordion, globalVerticalGBC);
-
-        var hudAndVisualsAccordion = new HUDAndVisuals(configDto);
-        scrollPaneContent.add(hudAndVisualsAccordion, globalVerticalGBC);
-
-        if(isDev){
-            var playerSettingsAccordion = new PlayerSettingsAccordion(configDto);
-            scrollPaneContent.add(playerSettingsAccordion, globalVerticalGBC);
-        }
+        scrollPaneContent.add(new RulesAccordion(configDto), globalVerticalGBC);
+        scrollPaneContent.add(new ChatAndNotificationsAccordion(configDto), globalVerticalGBC);
+        scrollPaneContent.add(new HUDAndVisuals(configDto), globalVerticalGBC);
+        scrollPaneContent.add(new PlayerSettingsAccordion(configDto), globalVerticalGBC);
+        scrollPaneContent.add(new DinoSettingsAccordion(configDto), globalVerticalGBC);
+        scrollPaneContent.add(new EnvironmentAccordion(configDto), globalVerticalGBC);
+        scrollPaneContent.add(new StructuresAccordion(configDto), globalVerticalGBC);
+        scrollPaneContent.add(new AdvancedAccordion(configDto), globalVerticalGBC);
 
         //create an empty filler panel that will fill the remaining space if there's any
         JPanel fillerPanel = new JPanel();
@@ -125,7 +118,13 @@ public class ServerTab extends JPanel {
 
                 configDto.setServerName(configDto.getGameUserSettingsINI().getSessionSettings().getSessionName());
 
-                configDto.setModIds(configDto.getGameUserSettingsINI().getServerSettings().getActiveMods());
+                //old ASE style mod keys: move them to the command line and stop writing them to the ini
+                var importedSettings = configDto.getGameUserSettingsINI().getServerSettings();
+                if (importedSettings.getActiveMods() != null) configDto.setModIds(importedSettings.getActiveMods());
+                if (importedSettings.getActiveTotalConversion() != null) configDto.setTotalConversionMod(importedSettings.getActiveTotalConversion());
+                importedSettings.setActiveMods(null);
+                importedSettings.setActiveMapMod(null);
+                importedSettings.setActiveTotalConversion(null);
 
                 configDto.setRconEnabled(configDto.getGameUserSettingsINI().getServerSettings().getRconEnabled());
                 configDto.setRconPort(configDto.getGameUserSettingsINI().getServerSettings().getRconPort());

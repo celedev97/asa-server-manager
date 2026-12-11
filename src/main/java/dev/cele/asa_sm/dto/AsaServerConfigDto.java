@@ -175,9 +175,103 @@ public class AsaServerConfigDto {
     @ExtraCommandLineArgument("DisableRailgunPVP")
     private Boolean disableRailgunPVP = false;
 
-    //needed by Epic/crossplay clients to connect (no UI yet, can be set through the profile json)
+    //needed by Epic/crossplay clients to connect
     @ExtraCommandLineArgument("PublicIPForEpic")
     private String publicIPForEpic = null;
+
+    //mods
+    @ExtraCommandLineArgument("passivemods")
+    private String passiveModIds = "";
+
+    @ExtraCommandLineArgument("TotalConversionMod")
+    private String totalConversionMod = null;
+
+    //networking
+    /** IP to bind to, written as ?MultiHome=ip plus -MULTIHOME */
+    private String multiHomeIp = null;
+
+    @ExtraCommandLineArgument("UseVivox")
+    private Boolean useVivox = false;
+
+    @ExtraCommandLineArgument("MaxConnectionsPerIP")
+    private Integer maxConnectionsPerIP = null;
+
+    @ExtraCommandLineArgument("ServerAllowAnsel")
+    private Boolean serverAllowAnsel = false;
+
+    @ExtraCommandLineArgument("webalarm")
+    private Boolean webAlarm = false;
+
+    @ExtraCommandLineArgument("exclusivejoin")
+    private Boolean exclusiveJoin = false;
+
+    //gameplay
+    @ExtraCommandLineArgument("NoWildBabies")
+    private Boolean noWildBabies = false;
+
+    @ExtraCommandLineArgument("ForceAllowCaveFlyers")
+    private Boolean forceAllowCaveFlyers = false;
+
+    @ExtraCommandLineArgument("imprintlimit") @IgnoreIfEqual(type = Integer.class, value = "100")
+    private Integer imprintLimit = 100;
+
+    @ExtraCommandLineArgument("AllowFlyerSpeedLeveling")
+    private Boolean allowFlyerSpeedLevelingFlag = false;
+
+    @ExtraCommandLineArgument("UseTameEffectivenessClamp")
+    private Boolean useTameEffectivenessClamp = false;
+
+    //performance
+    @ExtraCommandLineArgument("GBUsageToForceRestart") @IgnoreIfEqual(type = Integer.class, value = "35")
+    private Integer gbUsageToForceRestart = 35;
+
+    @ExtraCommandLineArgument("AlwaysTickDedicatedSkeletalMeshes")
+    private Boolean alwaysTickDedicatedSkeletalMeshes = false;
+
+    @ExtraCommandLineArgument("disabledinonetrangescaling")
+    private Boolean disableDinoNetRangeScaling = false;
+
+    @ExtraCommandLineArgument("UseServerNetSpeedCheck")
+    private Boolean useServerNetSpeedCheck = false;
+
+    //saves
+    /** ?AltSaveDirectoryName=, used for clusters sharing the same install */
+    private String altSaveDirectoryName = null;
+
+    @ExtraCommandLineArgument("newsaveformat")
+    private Boolean newSaveFormat = false;
+
+    @ExtraCommandLineArgument("usestore")
+    private Boolean useStore = false;
+
+    @ExtraCommandLineArgument("converttostore")
+    private Boolean convertToStore = false;
+
+    @ExtraCommandLineArgument("MinimumTimeBetweenInventoryRetrieval") @IgnoreIfEqual(type = Integer.class, value = "3600")
+    private Integer minimumTimeBetweenInventoryRetrieval = 3600;
+
+    //events and cosmetics
+    @ExtraCommandLineArgument("DisableCustomCosmetics")
+    private Boolean disableCustomCosmetics = false;
+
+    @ExtraCommandLineArgument("DoCustomCosmeticValidation")
+    private Boolean doCustomCosmeticValidation = false;
+
+    @ExtraCommandLineArgument("ServerUseEventColors")
+    private Boolean serverUseEventColors = false;
+
+    @ExtraCommandLineArgument("EasterColors")
+    private Boolean easterColors = false;
+
+    /** ?EventColorsChanceOverride=0..1 */
+    private Double eventColorsChanceOverride = null;
+
+    @ExtraCommandLineArgument("NewYearEvent")
+    private Boolean newYearEvent = false;
+
+    /** ?NewYear1UTC= / ?NewYear2UTC=, unix timestamps of the fireworks */
+    private String newYear1UTC = null;
+    private String newYear2UTC = null;
 
 
     private String additionalServerArgs = "";
@@ -205,6 +299,14 @@ public class AsaServerConfigDto {
             mainArgs.add("RCONServerGameLogBuffer=" + rconServerLogBuffer);
         }
 
+        if (!StringUtils.isBlank(multiHomeIp)) mainArgs.add("MultiHome=" + multiHomeIp.trim());
+        if (!StringUtils.isBlank(altSaveDirectoryName)) mainArgs.add("AltSaveDirectoryName=" + altSaveDirectoryName.trim());
+        if (eventColorsChanceOverride != null) mainArgs.add("EventColorsChanceOverride=" + eventColorsChanceOverride);
+        if (Boolean.TRUE.equals(newYearEvent)) {
+            if (!StringUtils.isBlank(newYear1UTC)) mainArgs.add("NewYear1UTC=" + newYear1UTC.trim());
+            if (!StringUtils.isBlank(newYear2UTC)) mainArgs.add("NewYear2UTC=" + newYear2UTC.trim());
+        }
+
         //on ASA the admin password must be the LAST "?" argument
         if (!StringUtils.isEmpty(serverAdminPassword)) mainArgs.add("ServerAdminPassword=" + serverAdminPassword);
 
@@ -214,6 +316,8 @@ public class AsaServerConfigDto {
 
         //on ASA the port must be passed with -port, ?Port= is ignored (defaults to 7777)
         if (serverPort != 0) extraArgs.add("-port=" + serverPort);
+
+        if (!StringUtils.isBlank(multiHomeIp)) extraArgs.add("-MULTIHOME");
 
         //flags that are required for some GameUserSettings.ini values to take effect
         var serverSettings = gameUserSettingsINI.getServerSettings();
